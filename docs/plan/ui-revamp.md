@@ -315,3 +315,8 @@ Flagged for a decision: goals, stronger hand and experience.
 | `onboarding_part_done` | `part`, `seconds` |
 | `onboarding_first_action` | `choice` (route, video, type or home) |
 
+## Crew: kinder cards (2026-12-22, upgrade prompt 6, D57)
+
+- **Rules** (`crew/state.ts`, tested): `shownClimbs` (hidden grades), `proudText`, `chalkSummary`, `groupFeed`, and the ready-session offer.
+- **Ready draft:** the demo has no "finish session" step, so a sample card sits at the top of Crew.
+- **Not policed:** a title, caption or "my own words" can still mention a grade.

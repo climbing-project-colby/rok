@@ -1,15 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 
-import { GRADES, GradeBadge, Icon, Text, type Grade } from '@/components/ui';
+import { GRADES, Icon, Text, type Grade } from '@/components/ui';
 import { borderWidth, gradeCard, radii, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { resultLabel } from './data';
 import { pyramid, sessionStats } from './state';
-import type { SessionClimb } from './types';
+import type { ShownClimb } from './types';
 
 const STRIP_H = 64; // px: the tallest block
 const MIN_SHARE = 0.32; // the easiest climb is still a visible block
+const HIDDEN_SHARE = 0.6; // grades hidden: every block the same height
 const LABELS_UP_TO = 10; // more climbs than this and the grade labels would crowd
 
 const face = (g: Grade) => gradeCard.faces[GRADES.indexOf(g)];
@@ -17,22 +18,30 @@ const face = (g: Grade) => gradeCard.faces[GRADES.indexOf(g)];
 // A session at a glance (decision D25): one block per climb, easiest first, so it reads as a
 // little pyramid. Taller = harder, and each block wears its grade's own color (D21), with the
 // grade written under it so color is never the only clue. A flash gets a bolt; a project is an
-// empty outline because it isn't sent yet.
-export function GradeStrip({ climbs }: { climbs: SessionClimb[] }) {
+// empty outline because it isn't sent yet. With grades hidden (D57) the blocks are all blue, one height,
+// with no labels.
+export function GradeStrip({ climbs }: { climbs: ShownClimb[] }) {
   const { colors } = useTheme();
   const list = pyramid(climbs);
-  const idx = list.map((c) => GRADES.indexOf(c.grade));
+  const hidden = list.some((c) => !c.grade);
+  const idx = list.map((c) => (c.grade ? GRADES.indexOf(c.grade) : 0));
   const lo = Math.min(...idx);
   const hi = Math.max(...idx);
-  const labels = list.length <= LABELS_UP_TO;
-  const summary = list.map((c) => `${c.grade} ${resultLabel(c.result).toLowerCase()}`).join(', ');
+  const labels = !hidden && list.length <= LABELS_UP_TO;
+  const summary = list
+    .map((c) => `${c.grade ?? ''} ${resultLabel(c.result).toLowerCase()}`.trim())
+    .join(', ');
 
   return (
     <View accessible role="img" aria-label={`Climbs: ${summary}.`} style={styles.wrap}>
       <View style={[styles.strip, { borderBottomColor: colors.hairline }]}>
         {list.map((c, i) => {
-          const share = hi === lo ? 1 : MIN_SHARE + ((1 - MIN_SHARE) * (idx[i] - lo)) / (hi - lo);
-          const [top, bottom = top] = face(c.grade);
+          const share = hidden
+            ? HIDDEN_SHARE
+            : hi === lo
+              ? 1
+              : MIN_SHARE + ((1 - MIN_SHARE) * (idx[i] - lo)) / (hi - lo);
+          const [top, bottom = top] = c.grade ? face(c.grade) : [colors.accent];
           const sent = c.result !== 'project';
           return (
             <View key={c.id} style={styles.col}>
@@ -66,18 +75,11 @@ export function GradeStrip({ climbs }: { climbs: SessionClimb[] }) {
   );
 }
 
-// The three numbers that lead a session card, Strava-style: the hardest send as a grade
-// badge, then sends and flashes as big figures.
-export function SessionStats({ climbs }: { climbs: SessionClimb[] }) {
+// Sends and flashes as big figures, under the card's proud moment. No top grade (D57).
+export function SessionStats({ climbs }: { climbs: ShownClimb[] }) {
   const s = sessionStats(climbs);
   return (
     <View style={styles.stats}>
-      <View style={styles.stat}>
-        <GradeBadge grade={s.top} size="lg" />
-        <Text variant="caption" color="textSecondary">
-          Top send
-        </Text>
-      </View>
       <Stat value={s.sends} label={s.sends === 1 ? 'Send' : 'Sends'} />
       <Stat value={s.flashes} label={s.flashes === 1 ? 'Flash' : 'Flashes'} />
       {s.projects ? (

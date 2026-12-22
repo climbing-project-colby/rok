@@ -3,17 +3,21 @@ import {
   addClimb,
   canShare,
   canViewPost,
+  chalkSummary,
   crewAllowed,
   crewReducer,
   feedFor,
   findClimber,
   findPost,
+  groupFeed,
   MAX_CLIMBS,
   postsBy,
+  proudText,
   pyramid,
   removeClimb,
   sessionStats,
   setResult,
+  shownClimbs,
   statsFor,
   visibleComments,
   type CrewAction,
@@ -26,6 +30,10 @@ const ids = (state: CrewState) => feedFor(state).map((p) => p.id);
 
 const draft: Draft = {
   title: ' Evening session ',
+  proud: 'good',
+  ownWords: '',
+  hideGrades: false,
+  betaWelcome: false,
   gym: 'Chalk Yard',
   climbs: [
     { id: 'a', grade: 'V3', result: 'flash' },
@@ -194,6 +202,61 @@ describe('posts', () => {
   it('resets', () => {
     const s = run({ type: 'block', id: 'maya' }, { type: 'deletePost', id: 'p3' });
     expect(crewReducer(s, { type: 'reset' })).toBe(initialCrew);
+  });
+});
+
+describe('kinder cards (D57)', () => {
+  const hidden = run({ type: 'share', draft: { ...draft, hideGrades: true }, date: today });
+  const post = feedFor(hidden)[0];
+
+  it('gives viewers no grade anywhere when grades are hidden', () => {
+    expect(shownClimbs(post).map((c) => c.grade)).toEqual([null, null]);
+    expect(sessionStats(shownClimbs(post))).toMatchObject({ top: null, sends: 2, flashes: 1 });
+    expect(statsFor([post])).toEqual({ climbs: 2, hardest: null });
+  });
+
+  it('does not sort hidden climbs by difficulty', () => {
+    const climbs = [
+      { id: 'hard', grade: 'V6', result: 'sent' },
+      { id: 'easy', grade: 'V1', result: 'sent' },
+    ] as const;
+    const shown = shownClimbs({ climbs: [...climbs], hideGrades: true });
+    expect(pyramid(shown).map((c) => c.id)).toEqual(['hard', 'easy']);
+  });
+
+  it('leads with the picked moment, and cheers only unless asked', () => {
+    expect(post).toMatchObject({ proud: 'Good session', betaWelcome: false });
+    expect(proudText({ proud: 'own', ownWords: ' Topped out calm ' })).toBe('Topped out calm');
+    expect(proudText({ proud: 'own', ownWords: '  ' })).toBe('Good session');
+  });
+
+  it('names who chalked first, and never names or counts blocked climbers', () => {
+    expect(chalkSummary(initialCrew, raw(initialCrew, 'p2'))).toEqual({
+      text: 'You and 3 others',
+      count: 4,
+    });
+    const s = run({ type: 'block', id: 'maya' });
+    expect(chalkSummary(s, raw(s, 'p3'))).toEqual({ text: 'Jonah', count: 1 });
+  });
+
+  it('groups one person’s posts from one day, newest first', () => {
+    const s = run(
+      { type: 'share', draft, date: today },
+      { type: 'share', draft: { ...draft, title: 'Second' }, date: today },
+    );
+    const groups = groupFeed(feedFor(s));
+    expect(groups[0].map((p) => p.title)).toEqual(['Second', 'Evening session']);
+    expect(groups.flat()).toHaveLength(feedFor(s).length);
+  });
+
+  it('never posts the ready session by itself', () => {
+    expect(initialCrew.sessionOffer).toBe(true);
+    const dismissed = run({ type: 'dismissOffer' });
+    expect(dismissed.posts).toBe(initialCrew.posts);
+    expect(run({ type: 'share', draft, date: today }).sessionOffer).toBe(true);
+    const shared = run({ type: 'share', draft, date: today, fromSession: true });
+    expect(shared.sessionOffer).toBe(false);
+    expect(shared.posts).toHaveLength(initialCrew.posts.length + 1);
   });
 });
 

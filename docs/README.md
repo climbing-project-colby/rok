@@ -8,6 +8,7 @@ Read `CLAUDE.md` every session. Then read **only** what your current step in `do
 | Checking a decision or resolving a conflict | `product/decisions.md` (wins over every other doc) |
 | Understanding the product, users, scope | `product/overview.md` |
 | Phase goals, metrics, costs | `product/roadmap.md` |
+| Running the Crew pilot (before any backend) | `product/crew-pilot.md` |
 | Sign-up, onboarding, Profile, wingspan UX | `features/onboarding-profile.md` |
 | Route Reader UX | `features/route-reader.md` |
 | Technique Review UX | `features/technique-review.md` |

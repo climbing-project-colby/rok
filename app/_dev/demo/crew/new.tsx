@@ -19,10 +19,17 @@ import {
 import { BareInput } from '@/dev/demo/crew/BareInput';
 import { useCrew } from '@/dev/demo/crew/CrewContext';
 import { CrewGate } from '@/dev/demo/crew/CrewGate';
-import { results, resultLabel, sessionTitle } from '@/dev/demo/crew/data';
+import { prouds, readySession, results, resultLabel, sessionTitle } from '@/dev/demo/crew/data';
 import { GradeStrip, SessionStats } from '@/dev/demo/crew/GradeStrip';
 import { InitialsAvatar } from '@/dev/demo/crew/InitialsAvatar';
-import { addClimb, canShare, MAX_CLIMBS, removeClimb } from '@/dev/demo/crew/state';
+import {
+  addClimb,
+  canShare,
+  MAX_CLIMBS,
+  proudText,
+  removeClimb,
+  shownClimbs,
+} from '@/dev/demo/crew/state';
 import type { Audience, Draft, Result } from '@/dev/demo/crew/types';
 import { history } from '@/dev/demo/data';
 import { useDemo } from '@/dev/demo/DemoContext';
@@ -69,15 +76,23 @@ function NewPost() {
   const [result, setResultMode] = useState<Result>('sent');
   const [gymOpen, setGymOpen] = useState(false);
   const [audienceOpen, setAudienceOpen] = useState(false);
+  const [proudOpen, setProudOpen] = useState(false);
+  // From a review there's a clip waiting, so ask who's in it straight away.
+  const [clipOpen, setClipOpen] = useState(from === 'review');
   const [draft, setDraft] = useState<Draft>(() => {
     const blank: Draft = {
       title: sessionTitle(new Date()),
+      proud: 'good',
+      ownWords: '',
+      hideGrades: false,
+      betaWelcome: false,
       gym: profile.gym,
       climbs: [],
       clip: false,
       caption: '',
       audience: 'followers',
     };
+    if (from === 'session') return { ...blank, ...readySession };
     if (from !== 'review') return blank;
     // From a review: the clip, gym and grade only. Never scores, coaching or pose data.
     const { title, gym, grade } = history[0];
@@ -85,7 +100,6 @@ function NewPost() {
       ...blank,
       title,
       gym,
-      clip: true,
       climbs: grade ? [{ id: 'review', grade, result: 'sent' }] : [],
     };
   });
@@ -109,7 +123,7 @@ function NewPost() {
   const share = () => {
     // One of the few strong buzzes (D35): you finished something.
     haptics.success();
-    dispatch({ type: 'share', draft, date: sampleToday() });
+    dispatch({ type: 'share', draft, date: sampleToday(), fromSession: from === 'session' });
     router.dismissTo('/_dev/demo/crew');
     toast({
       message: draft.audience === 'me' ? 'Saved. Only you can see it.' : 'Shared with your crew',
@@ -155,7 +169,8 @@ function NewPost() {
             accessibilityLabel={draft.clip ? 'Remove the highlight clip' : 'Add a highlight clip'}
             onPress={() => {
               haptics.selection();
-              update({ clip: !draft.clip });
+              if (draft.clip) update({ clip: false });
+              else setClipOpen(true);
             }}
             style={[styles.clip, { backgroundColor: colors.surfaceAlt }]}
           >
@@ -245,8 +260,8 @@ function NewPost() {
         </View>
         {draft.climbs.length ? (
           <View style={[styles.preview, { borderTopColor: colors.hairline }]}>
-            <SessionStats climbs={draft.climbs} />
-            <GradeStrip climbs={draft.climbs} />
+            <SessionStats climbs={shownClimbs(draft)} />
+            <GradeStrip climbs={shownClimbs(draft)} />
           </View>
         ) : (
           <Text variant="footnote" color="textSecondary" style={styles.center}>
@@ -254,6 +269,27 @@ function NewPost() {
           </Text>
         )}
       </Card>
+
+      <ListSection header="Your post">
+        <ListRow
+          icon="ribbon-outline"
+          label="Lead with"
+          value={proudText(draft)}
+          onPress={() => setProudOpen(true)}
+        />
+        <ListRow
+          label="Hide grades"
+          detail="No grade shows on this post."
+          choice={{ role: 'checkbox', on: draft.hideGrades }}
+          onPress={() => update({ hideGrades: !draft.hideGrades })}
+        />
+        <ListRow
+          label="Beta welcome"
+          detail="Off means cheers only: at the gym, people ask before giving beta."
+          choice={{ role: 'checkbox', on: draft.betaWelcome }}
+          onPress={() => update({ betaWelcome: !draft.betaWelcome })}
+        />
+      </ListSection>
 
       <ListSection header="Details">
         <ListRow
@@ -275,6 +311,61 @@ function NewPost() {
         Anyone who can see the post sees the gym. We never use GPS.
       </Text>
 
+      <Sheet visible={proudOpen} onClose={() => setProudOpen(false)} title="Lead with">
+        <View role="radiogroup" aria-label="Lead with">
+          <ListSection>
+            {prouds.map((p) => (
+              <ListRow
+                key={p.value}
+                label={p.label}
+                choice={{ role: 'radio', on: draft.proud === p.value }}
+                onPress={() => {
+                  update({ proud: p.value });
+                  if (p.value !== 'own') setProudOpen(false);
+                }}
+              />
+            ))}
+          </ListSection>
+        </View>
+        {draft.proud === 'own' ? (
+          <>
+            <BareInput
+              large
+              accessibilityLabel="Your own words"
+              value={draft.ownWords}
+              onChangeText={(ownWords) => update({ ownWords })}
+              maxLength={40}
+              placeholder="What are you proud of?"
+            />
+            <Button label="Done" onPress={() => setProudOpen(false)} />
+          </>
+        ) : null}
+      </Sheet>
+      <Sheet
+        visible={clipOpen}
+        onClose={() => setClipOpen(false)}
+        title="Is anyone else in the video?"
+      >
+        <ListSection>
+          <ListRow
+            label="Only me"
+            detail="Nobody else is in it"
+            onPress={() => {
+              update({ clip: true });
+              setClipOpen(false);
+            }}
+          />
+          <ListRow
+            label="They said yes"
+            detail="Everyone in it agreed"
+            onPress={() => {
+              update({ clip: true });
+              setClipOpen(false);
+            }}
+          />
+          <ListRow label="Choose another clip" onPress={() => setClipOpen(false)} />
+        </ListSection>
+      </Sheet>
       <GymPicker
         visible={gymOpen}
         onClose={() => setGymOpen(false)}

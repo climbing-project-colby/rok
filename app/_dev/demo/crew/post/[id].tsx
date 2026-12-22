@@ -61,7 +61,7 @@ function Post() {
             value={text}
             onChangeText={setText}
             maxLength={200}
-            placeholder="Add a comment…"
+            placeholder={post.betaWelcome ? 'Comment or beta…' : 'Cheer them on…'}
             onSubmitEditing={send}
             returnKeyType="send"
             style={styles.field}
@@ -100,6 +100,11 @@ function Post() {
             ? `${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}`
             : 'Comments'}
         </Text>
+        {post.betaWelcome ? null : (
+          <Text variant="footnote" color="textSecondary">
+            Cheers only. Like at the gym, ask before you give beta.
+          </Text>
+        )}
         {comments.length ? (
           comments.map((c) => {
             const who = findClimber(c.authorId);

@@ -16,7 +16,7 @@ import { sampleCrops } from './data';
 import { GradeStrip, SessionStats } from './GradeStrip';
 import { InitialsAvatar } from './InitialsAvatar';
 import { PostMenu } from './PostMenu';
-import { visibleComments } from './state';
+import { chalkSummary, shownClimbs, visibleComments } from './state';
 import type { CrewPost } from './types';
 
 // One session (decision D25). Read top to bottom like a Strava activity: who and where, what
@@ -46,7 +46,9 @@ export function PostCard({
   const comments = thread.length;
   const latest = thread[thread.length - 1];
   const latestBy = latest ? findClimber(latest.authorId) : undefined;
-  const chalks = post.chalks + (post.chalkedByMe ? 1 : 0);
+  const chalks = chalkSummary(state, post);
+  const climbs = shownClimbs(post);
+  const beta = post.betaWelcome ? 'Beta welcome' : 'Cheers only';
 
   return (
     <Card style={styles.card}>
@@ -86,24 +88,33 @@ export function PostCard({
         <PostMenu post={post} authorName={author.name} onGone={onGone} />
       </View>
 
+      {/* The proud moment leads (D57); the title sits under it. */}
       {full ? (
-        <Text variant="title2" role="heading" aria-level={2}>
-          {post.title}
-        </Text>
+        <View>
+          <Text variant="title2" role="heading" aria-level={2}>
+            {post.proud}
+          </Text>
+          <Text variant="subhead" color="textSecondary">
+            {post.title}
+          </Text>
+        </View>
       ) : (
         <PressableScale
           accessibilityRole="link"
-          accessibilityLabel={`Open ${post.title} by ${author.name}`}
+          accessibilityLabel={`${post.proud}. Open ${post.title} by ${author.name}`}
           onPress={open}
           pressScale={1}
           style={styles.title}
         >
-          <Text variant="title3">{post.title}</Text>
+          <Text variant="title2">{post.proud}</Text>
+          <Text variant="subhead" color="textSecondary">
+            {post.title}
+          </Text>
         </PressableScale>
       )}
 
-      <SessionStats climbs={post.climbs} />
-      <GradeStrip climbs={post.climbs} />
+      <SessionStats climbs={climbs} />
+      <GradeStrip climbs={climbs} />
 
       {post.video ? (
         <View style={styles.media}>
@@ -130,11 +141,23 @@ export function PostCard({
 
       {post.caption ? <Text>{post.caption}</Text> : null}
 
+      {/* Names first, the count on the button (D57). */}
+      <View style={styles.social}>
+        {chalks.count ? (
+          <Text variant="subhead" style={styles.shrink}>
+            Chalk from {chalks.text}
+          </Text>
+        ) : null}
+        <Text variant="footnote" color="textSecondary">
+          {beta}
+        </Text>
+      </View>
+
       {/* The action bar, as on Instagram: chalk up, then comment. */}
       <View style={[styles.actions, { borderTopColor: colors.hairline }]}>
         <ChalkButton
-          count={chalks}
-          label={`Chalk up ${post.title} by ${author.name}, ${chalks} so far`}
+          count={chalks.count}
+          label={`Chalk up ${post.title} by ${author.name}, ${chalks.count} so far`}
           on={post.chalkedByMe}
           onToggle={() => dispatch({ type: 'toggleChalk', id: post.id })}
         />
@@ -188,6 +211,7 @@ const styles = StyleSheet.create({
   who: { flex: 1, gap: spacing.hair },
   meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
   media: { gap: spacing.xxs },
+  social: { gap: spacing.hair },
   clip: { aspectRatio: 2 },
   badge: {
     position: 'absolute',

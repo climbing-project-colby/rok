@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '@/components/ui';
 
-import { initialCrew } from './data';
+import { initialCrew, prouds } from './data';
 import {
   ME,
   type CrewPost,
@@ -8,6 +8,7 @@ import {
   type Draft,
   type Result,
   type SessionClimb,
+  type ShownClimb,
 } from './types';
 
 // Crew's rules, with no React, so they're easy to test. This only demonstrates them: in the real
@@ -24,7 +25,8 @@ export type CrewAction =
   | { type: 'approve' | 'decline' | 'removeFollower' | 'block'; id: string }
   | { type: 'toggleChalk' | 'deletePost'; id: string }
   | { type: 'comment'; id: string; text: string }
-  | { type: 'share'; draft: Draft; date: Date }
+  | { type: 'share'; draft: Draft; date: Date; fromSession?: boolean }
+  | { type: 'dismissOffer' }
   | { type: 'reset' };
 
 const without = (ids: string[], id: string) => ids.filter((x) => x !== id);
@@ -64,14 +66,20 @@ export const postsBy = (state: CrewState, id: string) =>
   feedFor(state).filter((p) => p.authorId === id);
 
 const gradeIndex = (g: Grade) => GRADES.indexOf(g);
-const hardestOf = (climbs: SessionClimb[]): Grade | null => {
-  const top = Math.max(-1, ...climbs.map((c) => gradeIndex(c.grade)));
+const hardestOf = (climbs: ShownClimb[]): Grade | null => {
+  const top = Math.max(-1, ...climbs.map((c) => (c.grade ? gradeIndex(c.grade) : -1)));
   return GRADES[top] ?? null;
 };
 
+// The one place grades get hidden (D57). Screens draw what this returns, so a hidden grade
+// can't reach the strip, the numbers or a screen reader.
+export function shownClimbs(post: { climbs: SessionClimb[]; hideGrades: boolean }): ShownClimb[] {
+  return post.hideGrades ? post.climbs.map((c) => ({ ...c, grade: null })) : post.climbs;
+}
+
 // A session's headline numbers. Only topped climbs (flash or sent) count as sends; a project
 // isn't a send yet, so it can't be the top grade either.
-export function sessionStats(climbs: SessionClimb[]) {
+export function sessionStats(climbs: ShownClimb[]) {
   const sends = climbs.filter((c) => c.result !== 'project');
   return {
     top: hardestOf(sends),
@@ -83,15 +91,50 @@ export function sessionStats(climbs: SessionClimb[]) {
 
 // Across sessions the viewer can see (a climber's page).
 export function statsFor(posts: CrewPost[]): { climbs: number; hardest: Grade | null } {
-  const all = posts.flatMap((p) => p.climbs);
+  const all = posts.flatMap(shownClimbs); // a hidden grade can't be anyone's hardest
   const s = sessionStats(all);
   return { climbs: s.sends, hardest: s.top };
 }
 
 // Climbs in the order a strip draws them: easiest first, so a session reads as a little
 // pyramid. Same-grade climbs keep their order.
-export const pyramid = (climbs: SessionClimb[]) =>
-  [...climbs].sort((a, b) => gradeIndex(a.grade) - gradeIndex(b.grade));
+// With grades hidden they stay as climbed: an order by difficulty would give them away.
+export const pyramid = (climbs: ShownClimb[]) =>
+  [...climbs].sort((a, b) => (a.grade && b.grade ? gradeIndex(a.grade) - gradeIndex(b.grade) : 0));
+
+export const proudText = (d: Pick<Draft, 'proud' | 'ownWords'>) =>
+  (d.proud === 'own' ? d.ownWords.trim() : prouds.find((p) => p.value === d.proud)!.label) ||
+  'Good session';
+
+// Who chalked, names first: "You and 2 others". Blocked climbers are neither named nor counted.
+export function chalkSummary(state: CrewState, post: CrewPost) {
+  const names = post.chalkedBy.flatMap((id) => {
+    const c = findClimber(state, id);
+    return c ? [c.name.split(' ')[0]] : [];
+  });
+  if (post.chalkedByMe) names.unshift('You');
+  const [first, second] = names;
+  const count = names.length;
+  const text =
+    count === 0
+      ? ''
+      : count === 1
+        ? first
+        : count === 2
+          ? `${first} and ${second}`
+          : `${first} and ${count - 1} others`;
+  return { text, count };
+}
+
+// One person's sessions from one day sit together. The feed's newest-first order is kept.
+export function groupFeed(posts: CrewPost[]): CrewPost[][] {
+  const groups = new Map<string, CrewPost[]>();
+  for (const p of posts) {
+    const key = `${p.authorId} ${p.date.toDateString()}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  return [...groups.values()];
+}
 
 type ReadyDraft = Draft & { gym: string };
 export function canShare(d: Draft): d is ReadyDraft {
@@ -176,6 +219,9 @@ export function crewReducer(state: CrewState, action: CrewAction): CrewState {
         id,
         authorId: ME,
         title: d.title.trim(),
+        proud: proudText(d),
+        hideGrades: d.hideGrades,
+        betaWelcome: d.betaWelcome,
         gym: d.gym,
         date: action.date,
         climbs: d.climbs
@@ -184,12 +230,19 @@ export function crewReducer(state: CrewState, action: CrewAction): CrewState {
         video: d.clip,
         caption: d.caption.trim(),
         audience: d.audience,
-        chalks: 0,
+        chalkedBy: [],
         chalkedByMe: false,
         comments: [],
       };
-      return { ...state, posts: [post, ...state.posts], nextId: state.nextId + 1 };
+      return {
+        ...state,
+        posts: [post, ...state.posts],
+        sessionOffer: action.fromSession ? false : state.sessionOffer,
+        nextId: state.nextId + 1,
+      };
     }
+    case 'dismissOffer':
+      return { ...state, sessionOffer: false };
     case 'reset':
       return initialCrew;
   }

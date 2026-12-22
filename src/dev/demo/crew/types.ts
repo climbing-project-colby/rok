@@ -28,6 +28,11 @@ export type Comment = { id: string; authorId: string; text: string };
 
 // One problem in a session: its grade and how it went. Nothing else (no tries, no scores).
 export type SessionClimb = { id: string; grade: Grade; result: Result };
+// A climb as a viewer gets it. No grade when the climber hid them.
+export type ShownClimb = { id: string; grade: Grade | null; result: Result };
+
+// What a card leads with (D57): a moment its climber picks, so a V1 day reads as well as a V7 day.
+export type Proud = 'first' | 'finally' | 'style' | 'good' | 'own';
 
 // A post is a session (decision D25, after Strava's activities): a gym, a day, and the climbs.
 // What a climber chooses to share. There is deliberately nowhere to put scores, coaching, pose
@@ -36,13 +41,16 @@ export type CrewPost = {
   id: string;
   authorId: string;
   title: string;
+  proud: string; // the card's headline
   gym: string;
   date: Date;
   climbs: SessionClimb[];
   video: boolean; // a highlight clip of one climb
   caption: string;
   audience: Audience;
-  chalks: number; // from other climbers; yours is `chalkedByMe`
+  hideGrades: boolean;
+  betaWelcome: boolean; // false = cheers only, the default: ask before giving beta
+  chalkedBy: string[]; // other climbers' ids; yours is `chalkedByMe`
   chalkedByMe: boolean;
   comments: Comment[];
 };
@@ -50,6 +58,10 @@ export type CrewPost = {
 // The New post form. null = not chosen yet.
 export type Draft = {
   title: string;
+  proud: Proud;
+  ownWords: string; // the headline when `proud` is 'own'
+  hideGrades: boolean;
+  betaWelcome: boolean;
   gym: string | null;
   climbs: SessionClimb[];
   clip: boolean;
@@ -64,5 +76,6 @@ export type CrewState = {
   followers: string[];
   requests: string[]; // people asking to follow you
   blocked: string[];
+  sessionOffer: boolean; // a logged session is waiting as a draft. Never posted by itself.
   nextId: number;
 };

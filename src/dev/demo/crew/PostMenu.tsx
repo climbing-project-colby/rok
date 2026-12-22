@@ -6,6 +6,7 @@ import { HeaderButton } from '../HeaderButton';
 
 import { ConfirmBody } from './ConfirmSheet';
 import { useCrew } from './CrewContext';
+import { reportReasons } from './data';
 import { ME, type CrewPost } from './types';
 
 // More menu: Delete on your posts, Report and Block on everyone else's. `onGone` lets the post
@@ -22,7 +23,7 @@ export function PostMenu({
   const { dispatch } = useCrew();
   const toast = useToast();
   const [open, setOpen] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  const [step, setStep] = useState<'menu' | 'confirm' | 'report'>('menu');
   const mine = post.authorId === ME;
   const close = () => setOpen(false);
 
@@ -33,13 +34,32 @@ export function PostMenu({
         icon="ellipsis-horizontal"
         label={`More options for ${post.title} by ${authorName}`}
         onPress={() => {
-          setConfirming(false);
+          setStep('menu');
           setOpen(true);
         }}
       />
-      {/* One sheet for both steps: see ConfirmBody. */}
-      <Sheet visible={open} onClose={close} title={confirming ? confirmTitle : 'Post options'}>
-        {confirming ? (
+      {/* One sheet for every step: see ConfirmBody. */}
+      <Sheet
+        visible={open}
+        onClose={close}
+        title={
+          step === 'confirm' ? confirmTitle : step === 'report' ? 'Why report it?' : 'Post options'
+        }
+      >
+        {step === 'report' ? (
+          <ListSection footer="Demo only: nothing is sent.">
+            {reportReasons.map((reason) => (
+              <ListRow
+                key={reason}
+                label={reason}
+                onPress={() => {
+                  close();
+                  toast({ message: 'Demo only: nothing was sent.' });
+                }}
+              />
+            ))}
+          </ListSection>
+        ) : step === 'confirm' ? (
           <ConfirmBody
             onClose={close}
             message={
@@ -59,19 +79,11 @@ export function PostMenu({
           />
         ) : (
           <ListSection>
-            {mine ? null : (
-              <ListRow
-                label="Report post"
-                onPress={() => {
-                  close();
-                  toast({ message: 'Demo only: no report was sent.' });
-                }}
-              />
-            )}
+            {mine ? null : <ListRow label="Report post" onPress={() => setStep('report')} />}
             <ListRow
               label={mine ? 'Delete post' : `Block ${authorName}`}
               destructive
-              onPress={() => setConfirming(true)}
+              onPress={() => setStep('confirm')}
             />
           </ListSection>
         )}
