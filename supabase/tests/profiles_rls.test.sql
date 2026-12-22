@@ -101,6 +101,11 @@ reset role;
 -- ---------------------------------------------------------------------------
 -- Under-18 guards (the minor signs up and tries to opt in / keep videos)
 -- ---------------------------------------------------------------------------
+-- Phase 1 refuses under-18s outright (D48, ai_consent.test.sql). Lower the setting for this
+-- transaction only, so the teen rules stay tested for when teens are admitted.
+create or replace function public.minimum_age() returns int language sql stable set search_path = ''
+as $$ select 13 $$;
+
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333","role":"authenticated"}';
 

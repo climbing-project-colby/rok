@@ -8,6 +8,7 @@ In Profile → Privacy & data, users can set video retention, change their train
 ## Read first
 - `CLAUDE.md`
 - `docs/policies/privacy-safety.md`
+- `docs/policies/account-deletion.md` and `data-map.md`
 - `docs/architecture/data-model.md` (profiles.video_retention, Scheduled jobs, Storage)
 - `docs/design/screens.md` (row 16b)
 

@@ -22,6 +22,8 @@ After first sign-in, the user enters birth month + year; **during Phase 1 anyone
 - Route guard: unchanged for adults. No guardian placeholder in Phase 1 (step 15 is paused, D48).
 - pgTAP: direct client insert or API call with an under-18 birth date fails.
 
+> **Already built (upgrade prompt 7):** `minimum_age()`, `meets_minimum_age()` (D58: counts from the month after the birthday month, so the app's helper must match) and a trigger refusing under-18 profiles are in `20261222120000_ai_consent.sql`. Reuse them.
+
 ## Out of scope
 - Guardian email + consent link (15). Onboarding (12–13).
 

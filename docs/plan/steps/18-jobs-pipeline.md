@@ -17,6 +17,8 @@ The app inserts a job, a database webhook triggers an Edge Function that calls t
 - Worker: `POST /jobs` verifies HMAC, idempotent per `job_id`, writes `processing` → stages with progress → `done`; user-safe error codes on failure; 5-minute timeout. A temporary `kind` for testing (e.g. a dev-only `echo` flag) that's removed or disabled in prod.
 - App: `src/features/jobs/useJob(jobId)` (TanStack Query + Realtime subscription) and a dev screen to start an echo job and watch progress.
 
+> **Already built (upgrade prompt 7):** the `jobs` table with RLS, `can_upload(uid)`, `has_ai_consent(uid, kind)` and the upload buckets are in `20261222120000_ai_consent.sql`. This step adds Realtime, the Edge Function and the worker, and the worker re-checks consent when a job starts.
+
 ## Out of scope
 - Any real AI. Storage uploads (19).
 

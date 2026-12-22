@@ -35,15 +35,15 @@ body_profiles (
   wingspan_source text default 'default'    -- 'photo' | 'manual' | 'default'
     check (wingspan_source in ('photo','manual','default')),
   wingspan_confidence numeric,              -- 0–1, photo estimates only
-  -- injuries removed (D49). It exists in the applied step 07 migration; a new migration drops it
-  -- after checking it holds no data. Never edit an applied migration.
+  -- injuries removed (D49): 20261222120000_ai_consent.sql drops it, and stops if it holds data.
   updated_at timestamptz default now()
 )
 
--- Separate AI-vendor consent (D50). Owner-read only. Uploads and jobs are refused by the database when
--- the current consent for that kind is missing, withdrawn, or an old version.
-ai_consents (id uuid pk, user_id uuid references profiles, kind text, version int, vendor text,
-             granted_at timestamptz, withdrawn_at timestamptz)
+-- Separate AI-vendor consent (D50). Owner-read only; clients may add a yes or withdraw one, nothing else.
+-- Uploads and jobs need a current, unwithdrawn row for EVERY vendor (Modal and Anthropic), checked by
+-- can_upload(uid). Built in 20261222120000_ai_consent.sql, with jobs and the three upload buckets.
+ai_consents (id uuid pk, user_id uuid references profiles, kind 'ai_processing', version int,
+             vendor text, granted_at timestamptz, withdrawn_at timestamptz)
 
 locations (id, name, kind 'gym', city, default_wall_height_cm int default 430, created_at)
 -- partner gym is seeded in supabase/seed.sql

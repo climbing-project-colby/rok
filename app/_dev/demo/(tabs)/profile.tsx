@@ -200,7 +200,7 @@ export default function Profile() {
           icon="lock-closed"
           iconColor="gray"
           label="Privacy & data"
-          onPress={() => toast({ message: 'Privacy & data (demo).' })}
+          onPress={() => router.push('/_dev/demo/privacy')}
         />
       </ListSection>
 

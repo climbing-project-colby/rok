@@ -82,6 +82,9 @@ export const defaultProfile: DemoProfile = {
 export type ReviewFocus = { problem: string; cue: string };
 
 type Ctx = {
+  // A current yes to AI processing (D50). Off until asked; the real app stores it server-side.
+  aiConsent: boolean;
+  setAiConsent: (on: boolean) => void;
   // Onboarding questions answered this session, so leaving part way doesn't wipe them.
   answered: string[];
   markAnswered: (key: string) => void;
@@ -118,6 +121,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [focusResult, setFocusResult] = useState<FocusAnswer | null>(null);
   const [pauses, setPauses] = useState<Pause[]>([]);
   const [answered, setAnswered] = useState<string[]>([]);
+  const [aiConsent, setAiConsent] = useState(false);
   const markAnswered = useCallback(
     (key: string) => setAnswered((a) => (a.includes(key) ? a : [...a, key])),
     [],
@@ -131,6 +135,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     () => ({
       profile,
       update,
+      aiConsent,
+      setAiConsent,
       answered,
       markAnswered,
       focusResult,
@@ -148,13 +154,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setFocusResult(null);
         setPauses([]);
         setAnswered([]);
+        setAiConsent(false);
       },
       age:
         profile.birthYear && profile.birthMonth
           ? ageOn(new Date(), profile.birthYear, profile.birthMonth)
           : null,
     }),
-    [profile, update, answered, markAnswered, focus, stopped, focusResult, pauses],
+    [profile, update, aiConsent, answered, markAnswered, focus, stopped, focusResult, pauses],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }

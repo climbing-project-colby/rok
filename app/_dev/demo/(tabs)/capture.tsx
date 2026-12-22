@@ -90,7 +90,7 @@ const UNSEEN = 1; // too small to see, but screen readers still find it
 // nothing is recorded. The real camera arrives in steps 28 and 33.
 export default function Capture() {
   const { colors, scheme } = useTheme();
-  const { profile, age, focus, setFocus } = useDemo();
+  const { profile, age, focus, setFocus, aiConsent } = useDemo();
   const toast = useToast();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
@@ -176,8 +176,13 @@ export default function Capture() {
     }
   }, [phase, begin, stop, openResult]);
 
+  // Nothing is taken or picked without a yes to AI processing (D50). The real database
+  // refuses the upload too; this just asks first.
+  const askConsent = () => router.push('/_dev/demo/ai-consent');
+
   const press = () => {
     if (phase.name === 'taken') return;
+    if (!aiConsent && phase.name === 'idle') return askConsent();
     if (phase.name === 'recording') {
       haptics.tap();
       stop(phase.seconds);
@@ -303,7 +308,10 @@ export default function Capture() {
                 accessibilityLabel={mode === 'photo' ? 'Choose a photo' : 'Choose a video'}
                 disabled={locked}
                 aria-disabled={locked}
-                onPress={() => (mode === 'photo' ? openResult() : openResult(SAMPLE_S))}
+                onPress={() => {
+                  if (!aiConsent) return askConsent();
+                  openResult(mode === 'photo' ? undefined : SAMPLE_S);
+                }}
                 style={[
                   styles.library,
                   { borderColor: colors.surface, boxShadow: liquid.lift[scheme] },

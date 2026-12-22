@@ -24,6 +24,8 @@ const sections: { title: string; note: string; screens: { label: string; href: H
       { label: 'Guardian email (13–17)', href: '/_dev/demo/guardian' },
       { label: 'Under 13 block', href: '/_dev/demo/blocked' },
       { label: 'Terms', href: '/_dev/demo/terms' },
+      { label: 'AI consent', href: '/_dev/demo/ai-consent' },
+      { label: 'Privacy and data', href: '/_dev/demo/privacy' },
     ],
   },
   {

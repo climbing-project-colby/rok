@@ -320,3 +320,7 @@ Flagged for a decision: goals, stronger hand and experience.
 - **Rules** (`crew/state.ts`, tested): `shownClimbs` (hidden grades), `proudText`, `chalkSummary`, `groupFeed`, and the ready-session offer.
 - **Ready draft:** the demo has no "finish session" step, so a sample card sits at the top of Crew.
 - **Not policed:** a title, caption or "my own words" can still mention a grade.
+
+## AI consent (2026-12-22, upgrade prompt 7, D50)
+
+`ai-consent.tsx` appears on the first tap of the shutter or library in Capture. `privacy.tsx` (Profile, Privacy and data) turns it off. The demo only remembers the answer.
