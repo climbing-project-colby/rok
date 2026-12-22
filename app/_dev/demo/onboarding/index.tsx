@@ -158,16 +158,19 @@ function Flow({ part }: { part: 'essentials' | 'type' }) {
 
   // `from` guards against double taps: a second tap on a screen that's already leaving does
   // nothing.
-  const go = useCallback((from: number, to: number, interlude = false) => {
-    Keyboard.dismiss();
-    setPending(null);
-    const pane = Math.min(to, CLIMB);
-    setView((v) =>
-      v.step === from
-        ? { step: to, panes: v.panes.includes(pane) ? v.panes : [...v.panes, pane], interlude }
-        : v,
-    );
-  }, [CLIMB]);
+  const go = useCallback(
+    (from: number, to: number, interlude = false) => {
+      Keyboard.dismiss();
+      setPending(null);
+      const pane = Math.min(to, CLIMB);
+      setView((v) =>
+        v.step === from
+          ? { step: to, panes: v.panes.includes(pane) ? v.panes : [...v.panes, pane], interlude }
+          : v,
+      );
+    },
+    [CLIMB],
+  );
 
   useEffect(() => {
     const arrived = () => setView((v) => ({ ...v, panes: [Math.min(v.step, CLIMB)] }));
