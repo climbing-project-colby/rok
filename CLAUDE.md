@@ -14,6 +14,7 @@ Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first
 **On `main`:** steps 01-03 (✅), steps 04, 05 and 05b code (🟨, real-device checks still open, see below), step 07 (✅: `locations`, `profiles`, `body_profiles` with RLS, under-18 guards, 21 pgTAP tests, applied to the hosted dev project per D2; app client in `src/lib/supabase.ts` / `supabase.native.ts`), and the dev-only product demo (PRs #7 to #9).
 **Still open for 04, 05, 05b:** checks on real phones (Expo Go, iPhone Safari, Android Chrome): gallery parity, slider drag, sheet clears the home indicator, haptics, Liquid Glass on iOS 26, Reduce Transparency, and FPS readings. The demo screens also still need real-device checks (`docs/plan/ui-revamp.md`).
 **Dev-only product demo** of every Phase 1 screen (sample data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It includes **Crew**, a demo-only concept (S1). Never import `src/dev/` from product code. **Home highlights (D8, D9, D21)** use sample data only; don't build them in the real app until pending decision H1 is settled.
+**Research decisions D41–D54 (Dec 22, 2026)** are logged, and the docs and step files follow them: bands not scores, setter-approved fault cards, adults-only Phase 1 (step 15 paused), AI-vendor consent. The demo doesn't follow them yet (upgrade prompts 3–6).
 **Next: step 06** once 04, 05 and 05b are ✅ (step 08 needs 06 + 07).
 **Gotchas:**
 - Use `aria-*` props, not `accessibilityState` (react-native-web ignores it).
