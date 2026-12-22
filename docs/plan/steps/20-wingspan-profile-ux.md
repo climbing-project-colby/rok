@@ -32,6 +32,6 @@ From Profile → Body, a user can take an arms-out photo (with setup guide and 5
 - [ ] End to end on iPhone Safari: photo → estimate in < 5 s target → saved number
 - [ ] Storage shows no leftover photo after the flow
 - [ ] Failure path shows the specific reason and offers Retake / Type it in
-- [ ] Minor without consent cannot start the flow
+- [ ] Without a current AI consent (D50) the flow can't start, and the database refuses the upload
 - [ ] Standard definition of done in `docs/dev/testing.md`
 - [ ] `BUILD_PLAN.md` status ticked and `CLAUDE.md` "Current status" updated

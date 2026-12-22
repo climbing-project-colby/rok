@@ -12,7 +12,7 @@ The app inserts a job, a database webhook triggers an Edge Function that calls t
 - `docs/architecture/conventions.md` (Worker jobs, env vars)
 
 ## In scope
-- Migration: `jobs` table with `gpu_seconds`, `llm_tokens` (G1a), RLS (owner read; insert only when `can_upload(uid)` from step 15 — or a stub returning true for adults if 15 isn't done; status/progress writable only by service role). Realtime enabled on `jobs`. pgTAP tests.
+- Migration: `jobs` table with `gpu_seconds`, `llm_tokens` (G1a), RLS (owner read; insert only when `can_upload(uid)` is true, which in Phase 1 means an adult profile (D48; step 15 extends it for teens later) **and** a current AI consent for that job kind exists (`has_ai_consent(uid, kind)`, D50; a stub until the consent table lands); status/progress writable only by service role). Realtime enabled on `jobs`. pgTAP tests.
 - Edge Function `start-job`: triggered by DB webhook on insert, signs the request with `WORKER_WEBHOOK_SECRET` (G13).
 - Worker: `POST /jobs` verifies HMAC, idempotent per `job_id`, writes `processing` → stages with progress → `done`; user-safe error codes on failure; 5-minute timeout. A temporary `kind` for testing (e.g. a dev-only `echo` flag) that's removed or disabled in prod.
 - App: `src/features/jobs/useJob(jobId)` (TanStack Query + Realtime subscription) and a dev screen to start an echo job and watch progress.
@@ -33,5 +33,6 @@ The app inserts a job, a database webhook triggers an Edge Function that calls t
 - [ ] Tapping "Start echo job" shows progress updating live to done on web and Expo Go
 - [ ] Unsigned or badly signed worker requests get 401
 - [ ] Re-sending the same job ID doesn't duplicate work
+- [ ] A job insert without a current AI consent is refused by the database (pgTAP)
 - [ ] Standard definition of done in `docs/dev/testing.md`
 - [ ] `BUILD_PLAN.md` status ticked and `CLAUDE.md` "Current status" updated

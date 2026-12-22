@@ -5,7 +5,7 @@ Read this every session. Then read **only** the docs your current step lists. In
 ## Project
 **Rok** is a startup building an AI climbing coach for **indoor bouldering gyms only** (no outdoor, no ropes).
 - **Route Reader:** wall photo → hold detection → body-aware suggested beta (numbered dots + 2D avatar).
-- **Technique Review:** video → pose tracking → 3 timestamped key moments + ghost-avatar correction.
+- **Technique Review:** video → pose tracking → measured events → one win, one main fix and one drill from setter-approved fault cards (up to two more moments behind "More from this climb") + a "One to try" ghost (D44, D45, D53). No scores out of 100 (D41).
 - **Climber Profile:** height, wingspan, and level drive all personalization.
 
 Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first** and native later. Python AI worker on Modal. Supabase for auth, db, storage, and realtime. The developer works on Windows.
@@ -14,6 +14,7 @@ Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first
 **On `main`:** steps 01-03 (✅), steps 04, 05 and 05b code (🟨, real-device checks still open, see below), step 07 (✅: `locations`, `profiles`, `body_profiles` with RLS, under-18 guards, 21 pgTAP tests, applied to the hosted dev project per D2; app client in `src/lib/supabase.ts` / `supabase.native.ts`), and the dev-only product demo (PRs #7 to #9).
 **Still open for 04, 05, 05b:** checks on real phones (Expo Go, iPhone Safari, Android Chrome): gallery parity, slider drag, sheet clears the home indicator, haptics, Liquid Glass on iOS 26, Reduce Transparency, and FPS readings. The demo screens also still need real-device checks (`docs/plan/ui-revamp.md`).
 **Dev-only product demo** of every Phase 1 screen (sample data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It includes **Crew**, a demo-only concept (S1). Never import `src/dev/` from product code. **Home highlights (D8, D9, D21)** use sample data only; don't build them in the real app until pending decision H1 is settled.
+**Research decisions D41–D54 (Dec 22, 2026)** are logged, and the docs and step files follow them: bands not scores, setter-approved fault cards, adults-only Phase 1 (step 15 paused), AI-vendor consent. The demo doesn't follow them yet (upgrade prompts 3–6).
 **Next: step 06** once 04, 05 and 05b are ✅ (step 08 needs 06 + 07).
 **Gotchas:**
 - Use `aria-*` props, not `accessibilityState` (react-native-web ignores it).
@@ -55,9 +56,9 @@ Update this line and the Commands section at the end of every step.
 4. **`shared/schemas/` is the only contract.** Change a schema → `npm run schemas` → update app + worker in the same commit.
 5. **Secrets:** only `EXPO_PUBLIC_*` values in the app. Service-role, Anthropic, and Modal keys stay in worker/Supabase secrets. Never commit `.env`.
 6. **RLS on every table.** Every new table ships with policies **and** a pgTAP test proving another user can't read it.
-7. **Body data** (`body_profiles`, birth date, injuries, wingspan photos) is never logged and never sent to analytics or Sentry. Wingspan photos are deleted right after measuring. **Weight is not collected.**
-8. **Copy:** beta is always "suggested," never "optimal / best / correct." Coaching never mentions weight or body shape, and has at least 1 positive and at most 3 improvements.
-9. **Minors (13–17):** no training opt-in, no "keep video longer," no uploads until guardian consent. Under-13s are blocked. Enforce server-side.
+7. **Body data** (`body_profiles`, birth date, wingspan photos) is never logged and never sent to analytics or Sentry. Wingspan photos are deleted right after measuring. **Weight and injuries are not collected** (D49). No photo, video or body measurement goes to an AI vendor without a stored, current consent that names the vendor (D50).
+8. **Copy:** beta is always "suggested," never "optimal / best / correct." The ghost is "One to try", never "better" (D53). Coaching never mentions weight or body shape, comes only from setter-approved fault cards (D45), and shows one win, one main fix and at most 3 improvements in all (D44).
+9. **Age:** Phase 1 admits invited US adults aged 18 and over only (D48). Once a lawyer review admits teens (13–17): no training opt-in, no "keep video longer," no uploads until guardian consent. Under-13s are always blocked. Enforce server-side.
 10. **Brand (decisions B1, D6, D7, D21):** Apple-style glass controls and solid content boxes with clean edges over the mountain backdrop (B3, not logged yet). Pen accents only: the climber and its wall, the onboarding answers' drawings (D18), the climber and holds on Home, Crew and Profile (D21), Bricolage Grotesque large titles (`assets/fonts`, replaced Shantell Sans Dec 2026) with a short clean underline (Home's greeting uses the system font, D19), clean Ionicons icons. Score bars and onboarding choice tiles are solid (D19). Grades use their own solid colors, which aren't a gym's (`gradeCard`, D21). White, ink `#141414`, blue `#0A5CD8` (dark: smoked glass, mist text). White text on blue (never ink), 20 pt bold or larger (D4: dark mode's blue `#4C8DF6` is only ~3.3:1). Blue glyphs/links use `tint`, which always equals `accent`. Never blue body text.
 11. **Every AI screen** handles loading (real progress), low confidence, failure + retry, and empty.
 12. **Model or prompt changes** need before/after `worker/eval` numbers in the PR.

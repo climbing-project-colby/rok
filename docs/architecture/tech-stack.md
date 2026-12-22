@@ -15,8 +15,8 @@
 | Media prep | **expo-image-manipulator** for photos (max 2048 px, strips location metadata). Video: client-side length limit (raw ≤ 120 s) + trim metadata. Server-side **ffmpeg** handles transcoding/downscaling to 720p | |
 | Backend | **Supabase**: Auth (email code), Postgres, Storage, Realtime, Edge Functions, pg_cron | One service, Row Level Security, free tier to start |
 | AI worker | **Python + FastAPI** on **Modal** (serverless GPU, pay per second), managed with **uv**, linted/formatted with **Ruff** | No server to manage, scales to zero when idle (so ~$0 when nobody is using it). Alternatives: Replicate, RunPod |
-| CV/ML | **Ultralytics YOLO** (holds), pose model per `docs/ai/pose-and-technique.md`, **OpenCV**, **NumPy** | Proven, well-documented |
-| LLM | **Anthropic API (Claude)** with structured JSON output | Vision + strong instruction following. Behind an interface so it can be swapped |
+| CV/ML | A **permissively licensed** hold segmenter (**RF-DETR-Seg** first, D46; not Ultralytics YOLO without a paid license), pose model per `docs/ai/pose-and-technique.md`, **OpenCV**, **NumPy** | Proven, and safe to ship in a closed product. Check code, weights and data licenses separately |
+| LLM | **Anthropic API (Claude)** with structured JSON output | Strong instruction following. It words setter-approved fault cards and gets no video frames (D45). Behind an interface so it can be swapped |
 | Server state | **TanStack Query** · local state **Zustand** | |
 | Schema typegen | `json-schema-to-typescript` (app) · `datamodel-code-generator` → Pydantic v2 (worker) | One JSON Schema source |
 | Testing | Jest + jest-expo + React Native Testing Library · pytest · pgTAP | |

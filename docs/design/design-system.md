@@ -5,7 +5,7 @@
 ## Principles
 1. **Built for the wall, not the desk.** Chalky fingers, one hand busy, glaring sun or dim gym, mid-session. Big targets, bottom-anchored actions.
 2. **Show, don't tell.** Every insight comes with a visual: dots, avatar, ghost, timestamp.
-3. **Coach, don't judge.** Positive first, max 3 improvements, never a single "you are bad" score.
+3. **Coach, don't judge.** One win first, one main fix, at most 3 improvements in all (D44), and no scores out of 100 at all (D41).
 4. **Fast feels smart.** Clear progress states. Results appear piece by piece (holds → dots → avatar) instead of one long wait.
 5. **Native manners, our own hand.** iOS spacing and motion conventions and the system font for reading, built with *our* components, plus a few pen accents (D6).
 6. **The climber's image is the canvas.** UI stays quiet: neutral surfaces, one accent, overlays that pop.
@@ -23,7 +23,7 @@ Apple-style glass with clean edges, and a few touches of the climber's pen. **Wh
 | Onboarding | The **only** place with uneven ink outlines: the wall, answer tags (`SketchLayer`), wall holds (`SketchBlob`), and the answers' drawings (D18, D20, `src/dev/demo/climb/answers/`). Welcome's climb scene uses the same wall (D19, `ClimbHero`) |
 | Onboarding choices (shoes, gyms, strength tiles) | **Solid** (`PanelLayer`), not glass (D19). Picked: a blue edge and a check |
 | Search (`SearchField`) | A solid capsule with a magnifying glass and a clear button. The whole bar shows the focus ring |
-| Score and progress bars | Solid `tint` with round ends, on a `surfaceAlt` track or in columns (D19). Earlier scores use `controlEdge` |
+| Progress bars | Solid `tint` with round ends, on a `surfaceAlt` track or in columns (D19). Technique pillars show bands with a fact, not score bars (D41) |
 | Sign-in buttons | Each company's own colors and logo (`signIn` tokens), all the same size. Check each company's button rules before launch |
 | Other pen accents | Large titles in Shantell Sans with a blue `SketchUnderline` (Home's greeting keeps the system font: `<Text system>`, D19), our own icons (`glyphs.ts`) |
 
@@ -48,7 +48,7 @@ Soft and airy, built around the wall photo. Generous corners (pills for every co
 - **Home hero** shows the product: example numbered beta (`BetaDots`) on the sample wall, then a Photo → Holds → Beta strip above the primary action.
 
 ## Custom components only
-Platform widgets (system alerts, `Switch`, native pickers) look different on web than on iPhone. Build our own in `src/components/ui/`: **Button, Sheet, Toast, Chip, SegmentedControl, TextField, Card, Slider, ProgressSteps, GradeBadge, PillarBar, MomentCard, MoveCard**. Never use `Alert.alert` in UI code.
+Platform widgets (system alerts, `Switch`, native pickers) look different on web than on iPhone. Build our own in `src/components/ui/`: **Button, Sheet, Toast, Chip, SegmentedControl, TextField, Card, Slider, ProgressSteps, GradeBadge, PillarBand, MomentCard, MoveCard**. Never use `Alert.alert` in UI code.
 
 Every control is built on **`PressableScale`**, which owns the shared states: spring shrink on touch-down, hairline hover wash (web), keyboard focus ring, and disabled dim. Build new controls on it rather than on `Pressable`. On the web it also makes Space press checkboxes, radios, switches and tabs (`spaceToPress`), because react-native-web only does that for buttons. Its focus ring has a band in the page color on both sides, so it shows up on photos (while focused, the band replaces the control's shadow). If the parent clips its children, as lists do, use `ringInside`.
 
@@ -110,7 +110,7 @@ Used on top of photos/video, always with a **dark outline + soft shadow** so the
 | Sequence lines | White, 3 pt, dark outline | Dashed for feet, solid for hands |
 | Detected holds | White outline, 2 pt | Selected route holds: 3 pt outline + white wash at 28%; the rest step back to a 45% white outline |
 | User skeleton | White to `#D9DFEA` gradient, 78% opacity (D30) | |
-| Ghost avatar | `#4C8DF6` to `#0A5CD8` gradient, 62% opacity, both modes (D30) | Glow |
+| Ghost avatar | `#4C8DF6` to `#0A5CD8` gradient, 62% opacity, both modes (D30). Labelled "One to try", never "better" (D53) | Glow |
 
 Hands vs feet are distinguished by **shape** (colorblind-safe). Every numbered marker is one cool white on every screen (decision D3); left vs right is given in text (move cards, screen-reader labels), not color.
 
@@ -208,4 +208,4 @@ Bottom tab bar, with capture in the center:
 ```
 - **Home:** recent scans and reviews, "Continue where you left off," tips.
 - **Capture:** opens a choice with a **Route photo** / **Video** segmented control, Route photo by default. The demo's full-screen camera (D21) labels them **Photo** / **Video**.
-- **Profile:** body profile, progress charts (pillar scores over time), settings, feedback, privacy.
+- **Profile:** body profile, progress (each pillar's band and fact over time, D41), settings, feedback, privacy.

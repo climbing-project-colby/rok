@@ -12,7 +12,7 @@ Each feedback point on a review can be rated 👍/👎 ("Was this right?"), and 
 - `docs/architecture/data-model.md` (feedback_ratings, app_feedback, Storage)
 
 ## In scope
-- `RatingControl` on each moment, the positive, and the drill (`target_kind='technique_review'`, `item_key` = moment index / `positive` / `drill`).
+- `RatingControl` on the win, the main fix, each extra moment, and the drill (`target_kind='technique_review'`, `item_key` = `win` / `main_fix` / moment index / `drill`). A thumbs-down asks one follow-up: Wrong moment, Wrong limb, Lost track of me, or Advice didn't fit. Ratings are a satisfaction number; setter acceptance is the quality measure (D54).
 - Migration: `app_feedback` + RLS + pgTAP; `feedback-screenshots` bucket (decision G5).
 - `app/profile/feedback.tsx`: message, optional screenshot (image picker), app version + platform auto-filled. Enable the Profile row.
 

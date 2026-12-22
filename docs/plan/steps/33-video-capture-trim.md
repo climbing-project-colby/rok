@@ -16,7 +16,8 @@ From Capture → Video, the user records or picks a video (≤ 120 s raw), trims
 - Migration: `technique_reviews` (incl. `video_deleted_at`) + RLS + pgTAP; `review-videos` bucket + policies (`can_upload`).
 - Capture Video segment: recording guide ("film only yourself"), expo-image-picker for video, reject raw > 120 s (G7) with a friendly message.
 - `app/review/new.tsx`: expo-video preview, trim handles (metadata only, ≤ 60 s), link-to-route picker (prefilled from step 32), Analyze.
-- Upload with progress; insert review row + job.
+- AI consent screen before the first upload (D50): what is sent, to which company, why, how long it's kept, how to change your mind. "Not now" keeps the rest of the app usable.
+- Upload with progress; insert review row + job. The database refuses both without a current consent.
 
 ## Out of scope
 - Worker processing and Processing screen (34).
@@ -29,6 +30,7 @@ From Capture → Video, the user records or picks a video (≤ 120 s raw), trims
 
 ## Done when
 - [ ] 130 s video is rejected; 90 s video can be trimmed to 60 s and uploaded
+- [ ] With no AI consent (or a withdrawn one), the upload and job are refused by the database, not only hidden in the UI
 - [ ] Works on iPhone Safari, Android Chrome, Expo Go
 - [ ] Standard definition of done in `docs/dev/testing.md`
 - [ ] `BUILD_PLAN.md` status ticked and `CLAUDE.md` "Current status" updated

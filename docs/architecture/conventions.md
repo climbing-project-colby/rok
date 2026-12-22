@@ -6,7 +6,7 @@
 - **Units:** store **metric only** (cm) in DB, schemas, and worker. Convert to imperial only at the UI edge (`src/lib/units.ts`).
 - **Image coordinates:** **normalized 0–1** relative to the *uploaded* image (x right, y down). Never raw pixels in schemas, so resizing on either side doesn't break overlays.
 - **Video time:** seconds (float) from the start of the **original** video; trim is metadata, not re-encoding, on the client.
-- **Pose keypoints:** COCO-17 order, `[x, y, confidence]` normalized, sampled at a fixed fps stored with the file.
+- **Pose keypoints (D47):** a skeleton with feet (26 points or more, e.g. Halpe-26; not COCO-17), `[x, y, confidence]` normalized, sampled at a fixed fps, with `schema_version` and the model and skeleton names stored with the file.
 - **Limbs:** enum `LH | RH | LF | RF` everywhere.
 - **IDs:** UUID v4, generated on the client for user-created rows (lets uploads start before the row insert).
 - **Storage paths:** `{bucket}/{user_id}/{entity_id}/{file}`. Buckets: see `data-model.md`.

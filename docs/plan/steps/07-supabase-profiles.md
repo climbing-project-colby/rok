@@ -2,6 +2,8 @@
 
 **Phase:** 0 · **Depends on:** 02 · **Branch:** `feat/db-profiles`
 
+> **Done (history).** Dec 22, 2026: the `body_profiles.injuries` column created here is removed by D49. A new migration drops it after checking it holds no data; never edit this applied migration. Phase 1 refuses under-18 profiles (D48); the under-18 guards built here stay for later.
+
 ## Goal
 The hosted Supabase dev project (decision D2, no Docker) has `profiles`, `body_profiles`, and `locations` tables (partner gym seeded), RLS policies, and pgTAP tests proving users can only see their own rows, and CI runs those tests.
 

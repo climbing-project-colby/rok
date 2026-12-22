@@ -11,7 +11,8 @@ A written go / fix / re-scope decision for each AI piece (holds, beta, pose, met
 - `docs/product/roadmap.md` (Phase 0.5 gate, Phase 1 metrics)
 
 ## In scope
-- Run `uv run python -m eval.run --suite all` and collect results.
+- Run `uv run python -m eval.run --suite all` and collect results, as ranges with sample sizes.
+- Coaching is judged mainly on **setter acceptance** (D54): ≥ 85% of at least 100 checked claims and no unsafe advice before reviews go out without a setter; even then, keep checking 20% by hand. 👍 is reported as satisfaction.
 - Write a short gate report in `docs/product/decisions.md` (new section "AI gate, <date>"): per piece, the numbers, the verdict, and any re-scope (e.g. "beta: ship only 1 sequence in Phase 1").
 - Adjust Phase 1 step files if scope changes.
 

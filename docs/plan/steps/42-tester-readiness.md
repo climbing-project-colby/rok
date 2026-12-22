@@ -14,8 +14,9 @@ Everything needed to run the 15–30 climber Phase 1 test is ready: a test plan,
 ## In scope
 - `docs/test-plan.md`: tester onboarding script (link, install, first scan, first review), weekly gym check-in agenda, interview questions incl. "what would you pay?" and "how disappointed if this went away?", how feedback is triaged.
 - Metrics checklist: where each Phase 1 metric comes from (PostHog query, SQL over `feedback_ratings` / `jobs`), plus per-analysis cost query (`gpu_seconds`, `llm_tokens`).
-- Production smoke test on iPhone Safari (installed PWA) and Android Chrome, adult + minor accounts.
-- Confirm: privacy policy + terms live; legal review done before inviting minors (otherwise adults only).
+- Production smoke test on iPhone Safari (installed PWA) and Android Chrome, with an adult account, and check that an under-18 sign-up is refused (D48).
+- Confirm: privacy policy, terms and the AI-vendor consent live and reviewed. Phase 1 invites US adults 18+ only.
+- Metrics are reported as counts out of the group, return visits separately for weeks 2, 3 and 4, and setter acceptance as the main quality number (D54).
 
 ## Out of scope
 - Phase 2 work.
@@ -29,5 +30,5 @@ Everything needed to run the 15–30 climber Phase 1 test is ready: a test plan,
 ## Done when
 - [ ] Smoke test passes on production
 - [ ] Every Phase 1 metric has a working query
-- [ ] Legal status for minors recorded in `decisions.md`
+- [ ] The adults-only rule is enforced on production, and the legal review of the consent copy is recorded in `decisions.md`
 - [ ] `BUILD_PLAN.md` status ticked and `CLAUDE.md` "Current status" updated

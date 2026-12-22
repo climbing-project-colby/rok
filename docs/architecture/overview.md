@@ -17,11 +17,11 @@
                                       ┌──────────────────────────────┐
                                       │  AI Worker (Python, GPU)     │
                                       │  serverless: Modal           │
-                                      │  • hold detection (YOLO)     │
+                                      │  • hold detection (RF-DETR)  │
                                       │  • beta solver (graph search)│
                                       │  • pose estimation (video)   │
-                                      │  • metrics + key moments     │
-                                      │  • LLM: coaching text (JSON) │
+                                      │  • events + fault cards      │
+                                      │  • LLM: words cards (JSON)   │
                                       │  • ghost pose generation     │
                                       │  • wingspan estimate         │
                                       └──────────────────────────────┘
