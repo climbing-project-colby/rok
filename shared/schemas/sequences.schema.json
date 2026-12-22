@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sequences",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sequences"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sequences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "moves"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["limb", "from_hold", "to_hold", "pose", "tip"],
+              "properties": {
+                "limb": {
+                  "$ref": "common.schema.json#/definitions/Limb"
+                },
+                "from_hold": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "to_hold": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pose": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "common.schema.json#/definitions/Point"
+                  }
+                },
+                "tip": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "title": "Move"
+            }
+          }
+        },
+        "title": "Sequence"
+      }
+    }
+  },
+  "description": "Suggested beta."
+}

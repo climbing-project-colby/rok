@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "sequences": [
+    {
+      "label": "Suggested",
+      "moves": [
+        {
+          "limb": "LH",
+          "from_hold": null,
+          "to_hold": "h1",
+          "pose": {
+            "hip": {
+              "x": 0.4,
+              "y": 0.6
+            }
+          },
+          "tip": null
+        }
+      ]
+    }
+  ]
+}

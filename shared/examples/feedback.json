@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "win": {
+    "card_id": "hips_first",
+    "event_ids": ["e2"],
+    "text": "You moved your hips over your foot."
+  },
+  "main_fix": {
+    "card_id": "imprecise_foot_placement",
+    "event_ids": ["e1"],
+    "t": 7.2,
+    "limb": "RF",
+    "seen": "Your right foot landed twice.",
+    "cue": "Watch your toe until it lands, then trust it."
+  },
+  "more": [],
+  "drill": {
+    "card_id": "imprecise_foot_placement",
+    "text": "Silent feet on an easy problem."
+  },
+  "unclear": null
+}

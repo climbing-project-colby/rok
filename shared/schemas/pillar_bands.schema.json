@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PillarBands",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "footwork",
+    "body_positioning",
+    "arm_efficiency",
+    "flow_pacing",
+    "decisions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "footwork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "fact"],
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": ["working_on", "solid", "strong", "not_measured"]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "PillarBand"
+    },
+    "body_positioning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "fact"],
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": ["working_on", "solid", "strong", "not_measured"]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "PillarBand"
+    },
+    "arm_efficiency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "fact"],
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": ["working_on", "solid", "strong", "not_measured"]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "PillarBand"
+    },
+    "flow_pacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "fact"],
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": ["working_on", "solid", "strong", "not_measured"]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "PillarBand"
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "fact"],
+      "properties": {
+        "band": {
+          "type": "string",
+          "enum": ["working_on", "solid", "strong", "not_measured"]
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "PillarBand"
+    }
+  },
+  "description": "Bands with the visible fact behind each. No scores (D41)."
+}

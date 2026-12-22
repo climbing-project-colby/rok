@@ -9,7 +9,8 @@
     "lint": "expo lint && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "schemas": "node scripts/gen-schemas.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",
@@ -48,6 +49,7 @@
     "eslint-config-prettier": "^10.1.8",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "json-schema-to-typescript": "^16.0.0",
     "prettier": "^3.10.1",
     "supabase": "3.1.0",
     "typescript": "~6.0.3"

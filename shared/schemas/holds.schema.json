@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Holds",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "width", "height", "holds"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "holds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "polygon", "center", "bbox", "color", "type_guess", "confidence"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "polygon": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/Point"
+            },
+            "minItems": 3
+          },
+          "center": {
+            "$ref": "common.schema.json#/definitions/Point"
+          },
+          "bbox": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "w": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "h": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "title": "Box"
+          },
+          "color": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type_guess": {
+            "type": "string",
+            "enum": ["jug", "crimp", "sloper", "pinch", "pocket", "foot", "volume", "unknown"]
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/definitions/Confidence"
+          }
+        },
+        "title": "Hold"
+      }
+    }
+  },
+  "description": "Holds found in one route photo. width and height are of the uploaded image."
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Events",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "events"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "t", "limb", "kind", "confidence", "frames"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "limb": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/definitions/Limb"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "foot_reset",
+              "foot_cut",
+              "long_pause",
+              "bent_arms_pause",
+              "aborted_reach",
+              "total_time",
+              "square_side_reach",
+              "late_hip_shift",
+              "early_hip_shift",
+              "hand_regrip",
+              "reach_before_feet",
+              "rest_skipped",
+              "rest_bent_arms",
+              "rest_shake_out",
+              "straight_arms_pause",
+              "no_long_pause",
+              "climber_answer"
+            ]
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/definitions/Confidence"
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "title": "Event"
+      }
+    }
+  },
+  "description": "Measured events (D45). frames is the first and last frame that prove it."
+}

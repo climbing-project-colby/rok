@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Feedback",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "win", "main_fix", "more", "drill", "unclear"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "win": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card_id", "event_ids", "text"],
+          "properties": {
+            "card_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "main_fix": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card_id", "event_ids", "t", "limb", "seen", "cue"],
+          "properties": {
+            "card_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "t": {
+              "type": "number",
+              "minimum": 0
+            },
+            "limb": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/definitions/Limb"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "seen": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cue": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "more": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["card_id", "event_ids", "t", "limb", "seen", "cue"],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "limb": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/definitions/Limb"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cue": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "maxItems": 2
+    },
+    "drill": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card_id", "text"],
+          "properties": {
+            "card_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unclear": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["message", "filming_tip"],
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "filming_tip": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "description": "One win, one main fix, up to two more moments, one drill (D44). Only card and event ids from the input."
+}

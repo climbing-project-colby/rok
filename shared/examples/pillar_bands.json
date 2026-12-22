@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "footwork": {
+    "band": "working_on",
+    "fact": "Foot resets: about 2 per climb."
+  },
+  "body_positioning": {
+    "band": "not_measured",
+    "fact": null
+  },
+  "arm_efficiency": {
+    "band": "not_measured",
+    "fact": null
+  },
+  "flow_pacing": {
+    "band": "not_measured",
+    "fact": null
+  },
+  "decisions": {
+    "band": "not_measured",
+    "fact": null
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PoseTrack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "model", "skeleton", "fps", "joint_names", "frames"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skeleton": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "joint_names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 21,
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "left_ankle"
+          }
+        },
+        {
+          "contains": {
+            "const": "right_ankle"
+          }
+        },
+        {
+          "contains": {
+            "const": "left_heel"
+          }
+        },
+        {
+          "contains": {
+            "const": "right_heel"
+          }
+        },
+        {
+          "contains": {
+            "const": "left_big_toe"
+          }
+        },
+        {
+          "contains": {
+            "const": "right_big_toe"
+          }
+        }
+      ],
+      "description": "A skeleton with feet. Face points are dropped before saving."
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t", "joints"],
+        "properties": {
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "joints": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/definitions/Keypoint"
+            },
+            "minItems": 21
+          }
+        },
+        "title": "PoseFrame"
+      }
+    }
+  },
+  "description": "Stored pose data (D47). Never fill a long gap with an invented position."
+}

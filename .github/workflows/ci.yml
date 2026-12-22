@@ -50,3 +50,20 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  # The generated types must match shared/schemas (rule 4).
+  schemas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: uv sync --locked
+        working-directory: worker
+      - run: npm run schemas
+      # `status` also catches new files that were never committed.
+      - run: git status --porcelain && test -z "$(git status --porcelain)"

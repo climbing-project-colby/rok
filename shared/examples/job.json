@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "j1",
+  "kind": "route_scan",
+  "status": "processing",
+  "progress": 40,
+  "stage": "finding_holds",
+  "error": null
+}

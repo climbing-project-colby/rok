@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WingspanResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "wingspan_cm", "confidence", "issue"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "wingspan_cm": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/definitions/Confidence"
+    },
+    "issue": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "description": "Body data: never logged. issue says why there is no measurement."
+}
