@@ -18,6 +18,8 @@
 - CI check: regenerate and `git diff --exit-code`.
 - App helper that rejects unknown major `schema_version` (shows "update the app" state later).
 
+> **Already built (upgrade prompt 8):** `shared/schemas/fault_card.schema.json`, the draft cards in `shared/fault_cards/` and their checks in `shared/validate_fault_cards.ts`. Reuse them, and add `npm run schemas` around them.
+
 ## Out of scope
 - Using the types in features (later steps). Schemas can grow in later steps; always regenerate in the same commit.
 

@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "fault_card",
+  "title": "FaultCard",
+  "description": "A setter-approved coaching card (D45). Faults and strengths. The AI may only choose approved cards.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "kind",
+    "pillar",
+    "name",
+    "visible_sign",
+    "needs",
+    "measured_signal",
+    "exceptions",
+    "cue",
+    "why_it_helps",
+    "ask_climber",
+    "not_for",
+    "evidence",
+    "sources",
+    "status",
+    "reviewed_by",
+    "reviewed_at"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z]+(_[a-z]+)*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "kind": { "enum": ["fault", "strength"] },
+    "pillar": {
+      "enum": ["footwork", "body_positioning", "arm_efficiency", "flow_pacing", "decisions"]
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "visible_sign": { "type": "string", "minLength": 1 },
+    "needs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["limbs", "view"],
+      "properties": {
+        "limbs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["LH", "RH", "LF", "RF"] }
+        },
+        "view": { "enum": ["rear", "side", "rear_or_side"] },
+        "linked_route": {
+          "type": "boolean",
+          "description": "Needs a Route Reader scan to know which holds are rests."
+        }
+      }
+    },
+    "measured_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "rule"],
+      "properties": {
+        "event": { "type": "string", "pattern": "^[a-z]+(_[a-z]+)*$" },
+        "rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "exceptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "likely_causes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cue": {
+      "type": "string",
+      "minLength": 1,
+      "description": "12 words or fewer (checked by the validator). For a strength, the praise line."
+    },
+    "why_it_helps": { "type": "string", "minLength": 1 },
+    "drill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "steps", "easy_grade", "low_on_wall"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "easy_grade": {
+          "const": true,
+          "description": "Done on problems well below the climber's level."
+        },
+        "low_on_wall": { "const": true }
+      }
+    },
+    "ask_climber": {
+      "type": "boolean",
+      "description": "True when one phone cannot show the sign on its own."
+    },
+    "question": { "type": "string", "minLength": 1 },
+    "not_for": {
+      "type": "array",
+      "items": { "enum": ["sore_finger", "sore_knee", "sore_shoulder", "sore_wrist", "sore_ankle"] }
+    },
+    "evidence": { "enum": ["research", "coach_consensus", "untested"] },
+    "sources": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "status": { "enum": ["draft", "approved", "retired"] },
+    "reviewed_by": { "type": ["string", "null"] },
+    "reviewed_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "fault" } } },
+      "then": { "required": ["drill", "likely_causes"] }
+    },
+    {
+      "if": { "properties": { "ask_climber": { "const": true } } },
+      "then": { "required": ["question"] }
+    },
+    {
+      "if": { "properties": { "evidence": { "const": "research" } } },
+      "then": { "properties": { "sources": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "approved" } } },
+      "then": {
+        "properties": {
+          "reviewed_by": { "type": "string", "minLength": 1 },
+          "reviewed_at": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

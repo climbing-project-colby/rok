@@ -11,6 +11,7 @@ Read `CLAUDE.md` every session. Then read **only** what your current step in `do
 | Running the Crew pilot (before any backend) | `product/crew-pilot.md` |
 | What data we hold, who gets it, deletion | `policies/data-map.md`, `policies/account-deletion.md` |
 | Open legal questions | `policies/lawyer-brief.md` |
+| Coaching cards for the setter to review | `coaching/setter-review.md` |
 | Sign-up, onboarding, Profile, wingspan UX | `features/onboarding-profile.md` |
 | Route Reader UX | `features/route-reader.md` |
 | Technique Review UX | `features/technique-review.md` |

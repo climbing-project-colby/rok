@@ -1,0 +1,167 @@
+[
+  {
+    "schema_version": 1,
+    "id": "quiet_feet",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "footwork",
+    "name": "Quiet feet",
+    "visible_sign": "Feet land once and stay.",
+    "needs": {
+      "limbs": ["LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "foot_reset",
+      "rule": "Most foot placements have no reset. Starting guess: none in the climb."
+    },
+    "exceptions": [
+      "Feet hidden from the camera for much of the climb.",
+      "Very few foot moves in the clip."
+    ],
+    "cue": "Your feet landed once and stayed there.",
+    "why_it_helps": "Placing a foot once saves time before your next move.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "feet_stayed_on",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "footwork",
+    "name": "Feet stayed on",
+    "visible_sign": "Feet stay on the wall through the hand moves.",
+    "needs": {
+      "limbs": ["LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "foot_cut",
+      "rule": "No foot cuts on a climb with several hand moves."
+    },
+    "exceptions": ["Slabs where cutting loose was never likely.", "Feet hidden from the camera."],
+    "cue": "You kept your feet on through every reach.",
+    "why_it_helps": "Feet on the wall give you something to push from.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "straight_arm_stops",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "arm_efficiency",
+    "name": "Straight arms when stopped",
+    "visible_sign": "Elbows are straight during pauses.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "straight_arms_pause",
+      "rule": "At least one pause with both visible elbows close to straight."
+    },
+    "exceptions": ["Elbows hidden from the camera.", "The only pause was on the start holds."],
+    "cue": "You hung on straight arms when you stopped.",
+    "why_it_helps": "Hanging straight is easier on your forearms.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "hips_first",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "body_positioning",
+    "name": "Hips moved first",
+    "visible_sign": "Hips shift over the foot before the hand reaches.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear"
+    },
+    "measured_signal": {
+      "event": "early_hip_shift",
+      "rule": "The hips travel toward the foothold before the reaching hand leaves."
+    },
+    "exceptions": ["Dynamic moves.", "The hips did not need to move."],
+    "cue": "You moved your hips over your foot before reaching.",
+    "why_it_helps": "Your foot took the load before your hand left.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "well_used_rest",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "flow_pacing",
+    "name": "Well-used rest",
+    "visible_sign": "A stop with a straight arm and a hand shaken out.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "rest_shake_out",
+      "rule": "A pause with a straight elbow and the other hand off the wall."
+    },
+    "exceptions": ["The hand left the wall only to chalk and went straight back."],
+    "cue": "You rested on a straight arm and shook out.",
+    "why_it_helps": "A real rest sets you up for the next section.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "steady_flow",
+    "version": 1,
+    "kind": "strength",
+    "pillar": "flow_pacing",
+    "name": "Steady flow",
+    "visible_sign": "Moves follow one another without long stops.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "no_long_pause",
+      "rule": "No pause away from a rest, on a climb with several moves."
+    },
+    "exceptions": ["Very short problems.", "The climber rushed and slipped."],
+    "cue": "You kept moving without long stops.",
+    "why_it_helps": "Less time hanging leaves more for the hard moves.",
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  }
+]

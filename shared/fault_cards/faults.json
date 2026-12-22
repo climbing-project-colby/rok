@@ -1,0 +1,519 @@
+[
+  {
+    "schema_version": 1,
+    "id": "imprecise_foot_placement",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "footwork",
+    "name": "Imprecise foot placement",
+    "visible_sign": "A foot lands, comes off or shifts, and lands again before the next move.",
+    "needs": {
+      "limbs": ["LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "foot_reset",
+      "rule": "A foot on a hold moves off and back, or moves clearly, before the next hand move. Starting guess: twice or more in a climb."
+    },
+    "exceptions": [
+      "A deliberate change of foot angle for the next move, such as turning from inside to outside edge.",
+      "Swapping feet on one hold.",
+      "Brushing chalk or testing a slippery hold."
+    ],
+    "likely_causes": [
+      "Looking up at the next hand hold too early.",
+      "Placing the foot from too far away."
+    ],
+    "cue": "Watch your toe until it lands, then trust it.",
+    "why_it_helps": "A foot placed once stays put, so you can move on sooner.",
+    "drill": {
+      "name": "Silent feet",
+      "steps": [
+        "Climb an easy problem.",
+        "Watch each foot until it touches.",
+        "Place it so it makes no sound, and do not adjust it."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "feet_cutting_loose",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "footwork",
+    "name": "Feet cutting loose",
+    "visible_sign": "A foot you were standing on leaves the wall during a hand move.",
+    "needs": {
+      "limbs": ["LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "foot_cut",
+      "rule": "A foot that was on a hold leaves the wall while a hand is reaching."
+    },
+    "exceptions": [
+      "A planned dynamic move or a deliberate cut to reposition.",
+      "Steep problems where the setter expects feet to swing.",
+      "A foot lifted on purpose to flag."
+    ],
+    "likely_causes": [
+      "Reaching further than the foot position allows.",
+      "Relaxing the foot once the hand moves."
+    ],
+    "cue": "Push down through your toe as your hand leaves.",
+    "why_it_helps": "Feet that stay on give you something to reach from.",
+    "drill": {
+      "name": "Toe pressure",
+      "steps": [
+        "Climb an easy, slightly steep problem.",
+        "Before each reach, name the foot that is pushing.",
+        "Keep it on until the hand lands."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": ["sore_shoulder"],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "bent_arms_while_still",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "arm_efficiency",
+    "name": "Bent arms while still",
+    "visible_sign": "Elbows stay clearly bent while you are stopped.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "bent_arms_pause",
+      "rule": "Both feet and hands still, with a visible elbow clearly bent, for a few seconds. Starting guess: 3 seconds. Skip if the elbows are hidden."
+    },
+    "exceptions": [
+      "Setting up a lock-off or a reach that starts right after.",
+      "Compression or mantle positions that need bent arms.",
+      "Holds too low or positions too tight to hang straight."
+    ],
+    "likely_causes": ["Hips far from the wall.", "Holding on tightly out of habit."],
+    "cue": "When you stop, hang on straight arms.",
+    "why_it_helps": "Straight arms rest on your skeleton, so your forearms tire more slowly.",
+    "drill": {
+      "name": "Straight arm traverse",
+      "steps": [
+        "Traverse low on big holds.",
+        "Move only your feet and hips with arms straight.",
+        "Bend an arm only to move that hand."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": ["sore_shoulder"],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "square_chest_on_side_reach",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "body_positioning",
+    "name": "Chest square on a side reach",
+    "visible_sign": "Chest stays flat to the wall while one hand reaches far to the side.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear"
+    },
+    "measured_signal": {
+      "event": "square_side_reach",
+      "rule": "A long sideways reach where the shoulders barely turn. Rotation from a rear view is an estimate."
+    },
+    "exceptions": [
+      "Slab and many vertical moves where staying square keeps you balanced.",
+      "Both feet on good holds and the reach is easy.",
+      "Wide compression or stemming positions."
+    ],
+    "likely_causes": ["Both knees pointing outward.", "Feet placed on the inside edge only."],
+    "cue": "Turn your hip in as you reach across.",
+    "why_it_helps": "Turning side-on brings your shoulder closer to the next hold.",
+    "drill": {
+      "name": "Hip turn reaches",
+      "steps": [
+        "Pick an easy problem with sideways moves.",
+        "Before each reach, turn one hip to the wall.",
+        "Use the outside edge of that foot."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": ["sore_knee"],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "late_hip_shift",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "body_positioning",
+    "name": "Late hip shift",
+    "visible_sign": "Your hips move over the foot only after the hand has started reaching.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear"
+    },
+    "measured_signal": {
+      "event": "late_hip_shift",
+      "rule": "The hips travel toward the next foothold after the reaching hand has left its hold."
+    },
+    "exceptions": [
+      "Dynamic moves where hips and hand travel together.",
+      "Deadpoints.",
+      "Flagging moves where the hips stay put on purpose."
+    ],
+    "likely_causes": [
+      "Rushing the hand to the next hold.",
+      "Feet set too far from the line of the move."
+    ],
+    "cue": "Hips over the foot first, then reach.",
+    "why_it_helps": "A foot under your hips takes load off your arms before you move.",
+    "drill": {
+      "name": "Hips, then hand",
+      "steps": [
+        "Climb an easy problem.",
+        "Before each hand move, shift your hips over one foot.",
+        "Pause one second, then reach."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "hesitation_away_from_rest",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "decisions",
+    "name": "Pause away from a rest",
+    "visible_sign": "A long stop on holds that do not look like a rest.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "long_pause",
+      "rule": "No limb moves for a while, away from a marked rest. Starting guess: 4 seconds. Never a fault by itself (D43): only use with the climber’s answer \"Not sure of the beta\"."
+    },
+    "exceptions": [
+      "Chalking up or shaking out.",
+      "A real rest the camera or route scan did not recognise.",
+      "Any answer other than \"Not sure of the beta\"."
+    ],
+    "likely_causes": ["The next moves were not planned from the ground."],
+    "cue": "Read the next two moves before you pull on.",
+    "why_it_helps": "Knowing the next moves means less time hanging while you decide.",
+    "drill": {
+      "name": "Read, then climb",
+      "steps": [
+        "Pick an easy problem.",
+        "From the ground, point to each hand hold in order.",
+        "Climb it in that order without stopping to look."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "aborted_reach",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "decisions",
+    "name": "Aborted reach",
+    "visible_sign": "A hand starts toward a hold, comes back, and goes again.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "aborted_reach",
+      "rule": "A hand leaves its hold, travels toward another, and returns without touching it."
+    },
+    "exceptions": [
+      "Shaking out or chalking.",
+      "Feeling for a grip on the way.",
+      "Deliberately testing the distance before a dynamic move."
+    ],
+    "likely_causes": ["Feet not set for the reach.", "The target hold was not seen clearly."],
+    "cue": "Set your feet, look at the hold, then go.",
+    "why_it_helps": "Setting up before the hand leaves can mean one reach instead of two.",
+    "drill": {
+      "name": "One touch",
+      "steps": [
+        "Climb an easy problem.",
+        "Move a hand only when you know where it is going.",
+        "Touch each hold once."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "rushing_past_a_rest",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "flow_pacing",
+    "name": "Rushing past a rest",
+    "visible_sign": "You pass a good rest hold without stopping before a hard section.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear_or_side",
+      "linked_route": true
+    },
+    "measured_signal": {
+      "event": "rest_skipped",
+      "rule": "A hold marked as a rest in the linked route is passed without a pause."
+    },
+    "exceptions": [
+      "The problem is short and you topped it comfortably.",
+      "Stopping there costs more than it gives.",
+      "A planned dynamic sequence through that hold."
+    ],
+    "likely_causes": ["The rest was not spotted from the ground."],
+    "cue": "Stop at the good hold and breathe once.",
+    "why_it_helps": "A short stop on a good hold lets you start the hard part fresher.",
+    "drill": {
+      "name": "Find the rest",
+      "steps": [
+        "From the ground, pick one hold to rest on.",
+        "Climb an easy problem.",
+        "Stop there, shake each hand, then finish."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": true,
+    "question": "Was there a hold you could have rested on?",
+    "not_for": [],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "readjusting_hands",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "flow_pacing",
+    "name": "Readjusting hands",
+    "visible_sign": "A hand lands, lifts or shifts, and grips the same hold again.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "hand_regrip",
+      "rule": "A hand on a hold moves off and back before the next move. Small finger changes are not visible, so only clear lifts count."
+    },
+    "exceptions": [
+      "Matching hands.",
+      "Changing grip on purpose for the next direction.",
+      "Chalking."
+    ],
+    "likely_causes": ["Not looking at where to grab."],
+    "cue": "Look at the spot you want before your hand arrives.",
+    "why_it_helps": "Landing in the right place saves a second grab.",
+    "drill": {
+      "name": "First grab",
+      "steps": [
+        "Climb an easy problem.",
+        "Look at the exact spot before each hand move.",
+        "Keep whatever you grab, without adjusting."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": ["sore_finger"],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "reaching_before_feet",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "body_positioning",
+    "name": "Reaching before the feet move",
+    "visible_sign": "A hand stretches for the next hold while the feet are still low.",
+    "needs": {
+      "limbs": ["LH", "RH", "LF", "RF"],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "reach_before_feet",
+      "rule": "A long hand reach starts, and a foot moves higher only afterwards or not at all, though a foothold was available."
+    },
+    "exceptions": [
+      "No higher foothold exists.",
+      "Dynamic moves that start from low feet.",
+      "A high step that would make the position worse."
+    ],
+    "likely_causes": ["Watching hands and forgetting feet."],
+    "cue": "Step your feet up before you reach.",
+    "why_it_helps": "Higher feet shorten the reach and give your legs the work.",
+    "drill": {
+      "name": "Feet first",
+      "steps": [
+        "Climb an easy problem.",
+        "Before every hand move, move at least one foot.",
+        "Say \"feet\" to yourself before each reach."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": false,
+    "not_for": ["sore_knee"],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "no_plan_before_starting",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "decisions",
+    "name": "No plan before starting",
+    "visible_sign": "One phone cannot see planning. Only used when the climber says they did not know the moves.",
+    "needs": {
+      "limbs": [],
+      "view": "rear_or_side"
+    },
+    "measured_signal": {
+      "event": "climber_answer",
+      "rule": "The climber answers \"Not sure of the beta\", and the climb has at least one long pause."
+    },
+    "exceptions": [
+      "Flash attempts where part of the route cannot be seen from the ground.",
+      "The climber had a plan and it did not work."
+    ],
+    "likely_causes": ["Starting straight away."],
+    "cue": "Trace the moves with your hands before you start.",
+    "why_it_helps": "Knowing the moves first means less stopping to decide.",
+    "drill": {
+      "name": "Trace it first",
+      "steps": [
+        "Stand under an easy problem.",
+        "Mime each hand and foot in order.",
+        "Climb it, then note where the plan changed."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": true,
+    "question": "Did you know your moves before you started?",
+    "not_for": [],
+    "evidence": "coach_consensus",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  },
+  {
+    "schema_version": 1,
+    "id": "poor_use_of_rest",
+    "version": 1,
+    "kind": "fault",
+    "pillar": "flow_pacing",
+    "name": "Poor use of a rest",
+    "visible_sign": "You stop on a rest hold with arms bent and neither hand shaken out.",
+    "needs": {
+      "limbs": ["LH", "RH"],
+      "view": "rear_or_side",
+      "linked_route": true
+    },
+    "measured_signal": {
+      "event": "rest_bent_arms",
+      "rule": "A pause on a marked rest with bent elbows and no hand leaving the wall."
+    },
+    "exceptions": [
+      "The hold is too poor to take a hand off.",
+      "The pause was very short.",
+      "A kneebar or other rest where bent arms are fine."
+    ],
+    "likely_causes": ["Not treating the hold as a rest."],
+    "cue": "At a rest, straighten your arms and shake one.",
+    "why_it_helps": "Shaking out on a straight arm gives the other forearm a break.",
+    "drill": {
+      "name": "Three breaths",
+      "steps": [
+        "Pick a big hold low on an easy problem.",
+        "Hang with a straight arm, feet set.",
+        "Shake one hand for three breaths, then swap."
+      ],
+      "easy_grade": true,
+      "low_on_wall": true
+    },
+    "ask_climber": true,
+    "question": "Were you able to rest there?",
+    "not_for": ["sore_shoulder"],
+    "evidence": "untested",
+    "sources": [],
+    "status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null
+  }
+]

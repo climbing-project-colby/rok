@@ -6,6 +6,7 @@
 > **D45 (Dec 22, 2026): the AI does not find faults.** Code measures events, a setter-approved fault library (`shared/schemas/fault_card`) defines faults, exceptions, cues and drills, and the LLM only selects card IDs and words them.
 
 - **Model:** an LLM via API (default: **Claude** via the Anthropic API). Swappable behind one interface. It gets **no video frames**.
+- **The cards:** drafts live in `shared/fault_cards/` (12 faults, 6 strengths). Only `approved` cards with a reviewer and date may be used (`src/coaching/faultCards.ts`); the worker applies the same rule. The setter reviews `docs/coaching/setter-review.md`.
 - **Matcher first (plain code):** events → candidate cards, after applying each card's exceptions, camera view, confidence and "not for" rules. Ranked by confidence and how easy the fix is to act on. **No match means no fix.**
 - **Input to the LLM:** the candidate cards, the events with their times, the climber's level, and their answer to "What stopped you?" (D43), plus (if linked) the suggested beta. Height and wingspan only when a card needs them, and only after AI consent (D50).
 - **Output:** **strict JSON** following `shared/schemas/feedback`: the chosen card IDs and event IDs for **one win, one main fix, up to two more moments, and one drill** (D44), each with short wording. It **cannot add** a fault, cue, drill, number or time. The ghost's correction spec comes from the card, not the LLM.
