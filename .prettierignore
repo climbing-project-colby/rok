@@ -19,3 +19,8 @@ skills-lock.json
 
 # The project hub: screenshots, GIFs and bundled doc copies (generated)
 hub/
+
+# Python environment and caches
+worker/.venv/
+worker/.ruff_cache/
+worker/.pytest_cache/
