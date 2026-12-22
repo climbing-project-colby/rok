@@ -42,6 +42,7 @@ import {
 import { useDemo } from '@/dev/demo/DemoContext';
 import { formatTimestamp } from '@/dev/demo/format';
 import { GymPicker } from '@/dev/demo/GymPicker';
+import { FocusChip } from '@/dev/demo/review/FocusChip';
 import { PhotoCrop } from '@/dev/demo/PhotoCrop';
 import { ThemeToggle } from '@/dev/demo/ThemeToggle';
 import { haptics } from '@/lib/haptics';
@@ -89,7 +90,7 @@ const UNSEEN = 1; // too small to see, but screen readers still find it
 // nothing is recorded. The real camera arrives in steps 28 and 33.
 export default function Capture() {
   const { colors, scheme } = useTheme();
-  const { profile, age } = useDemo();
+  const { profile, age, focus, setFocus } = useDemo();
   const toast = useToast();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
@@ -266,6 +267,9 @@ export default function Capture() {
           </Card>
         ) : busy ? null : (
           <View style={styles.modeBlock}>
+            {mode === 'video' && focus ? (
+              <FocusChip focus={focus} onClear={() => setFocus(null)} />
+            ) : null}
             <View style={styles.modes}>
               <SegmentedControl
                 accessibilityLabel="Capture type"

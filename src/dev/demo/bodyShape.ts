@@ -26,7 +26,12 @@ export const SHAPE = {
   foot: 0.19,
 } as const;
 
-const f = (n: number) => Math.round(n * 10) / 10;
+// A worklet too: the path builders call it on the UI thread, and on a phone calling a plain
+// function from there closes the app. The web runs one thread, so it never shows there.
+const f = (n: number) => {
+  'worklet';
+  return Math.round(n * 10) / 10;
+};
 
 // A tapered limb from a (width wa) to b (width wb), with round ends.
 function limb(a: P, b: P, wa: number, wb: number): string {

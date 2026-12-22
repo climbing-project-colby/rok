@@ -81,6 +81,8 @@ export type ListRowProps = {
   // A choice row. Pick-one lists (`radio`) show a checkmark on the chosen row; an on/off row
   // (`checkbox`) always shows its circle, so it reads as something you can tick.
   choice?: { role: 'radio' | 'checkbox'; on: boolean };
+  // A row that opens and closes content under it: the chevron points down or up.
+  expanded?: boolean;
   // Announces a link. `external` swaps the chevron for an "opens elsewhere" icon.
   link?: 'internal' | 'external';
   // Red label, no chevron: Apple's style for "Delete account".
@@ -97,6 +99,7 @@ export function ListRow({
   leading,
   onPress,
   choice,
+  expanded,
   link,
   destructive = false,
   accessibilityLabel,
@@ -131,7 +134,15 @@ export function ListRow({
       {choice ? <ChoiceMark {...choice} /> : null}
       {onPress && !destructive && !choice ? (
         <Icon
-          name={link === 'external' ? 'open-outline' : 'chevron-forward'}
+          name={
+            expanded !== undefined
+              ? expanded
+                ? 'chevron-up'
+                : 'chevron-down'
+              : link === 'external'
+                ? 'open-outline'
+                : 'chevron-forward'
+          }
           size="sm"
           color={link === 'external' ? colors.textSecondary : colors.controlEdge}
         />
@@ -147,6 +158,7 @@ export function ListRow({
       accessibilityRole={choice?.role ?? (link ? 'link' : 'button')}
       accessibilityLabel={accessibilityLabel ?? label}
       aria-checked={choice?.on}
+      aria-expanded={expanded}
       onPress={onPress}
       style={styles.row}
       pressScale={1}

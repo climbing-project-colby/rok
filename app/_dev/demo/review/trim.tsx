@@ -4,6 +4,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Button, GlassBackdrop, ListRow, ListSection, Material, Text } from '@/components/ui';
 import { MAX_RECORD_S } from '@/dev/demo/camera';
+import { useDemo } from '@/dev/demo/DemoContext';
 import { DemoScreen } from '@/dev/demo/DemoScreen';
 import { FilmTrim, frameAt, type Side } from '@/dev/demo/FilmTrim';
 import { formatTimestamp } from '@/dev/demo/format';
@@ -19,6 +20,7 @@ const PREVIEW_SHARE = 0.36; // of the screen's height, so the filmstrip fits und
 
 // Screen 12: trim to the climb (metadata, not re-encoding) and optionally link the route scan.
 export default function Trim() {
+  const { setStopped } = useDemo();
   const params = useLocalSearchParams<{ length?: string }>();
   const clip = clipLength(params.length, SAMPLE_S, MAX_RECORD_S);
   const isSample = clip === SAMPLE_S;
@@ -35,7 +37,13 @@ export default function Trim() {
     <DemoScreen
       title="Trim your climb"
       footer={
-        <Button label="Analyze climb" onPress={() => router.push('/_dev/demo/review/processing')} />
+        <Button
+          label="Analyze climb"
+          onPress={() => {
+            setStopped(null); // a new clip gets its own "What stopped you?"
+            router.push('/_dev/demo/review/processing');
+          }}
+        />
       }
     >
       <View style={styles.editor}>

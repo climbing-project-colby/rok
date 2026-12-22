@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Chip, Material, Text, useToast } from '@/components/ui';
+import { Button, Card, Chip, Icon, ListRow, ListSection, Text } from '@/components/ui';
 import {
   EmptyPanel,
   ErrorPanel,
@@ -12,40 +12,55 @@ import {
   useAiState,
 } from '@/dev/demo/AiStates';
 import { crewAllowed } from '@/dev/demo/crew/state';
-import { climberCrop, climberPose, drill, moments, wentWell, type Moment } from '@/dev/demo/data';
+import {
+  climberCrop,
+  climberPose,
+  drill,
+  moments,
+  notVisible,
+  reviewProblem,
+  stopReasons,
+  wentWell,
+} from '@/dev/demo/data';
 import { useDemo } from '@/dev/demo/DemoContext';
 import { DemoScreen } from '@/dev/demo/DemoScreen';
-import { formatTimestamp } from '@/dev/demo/format';
-import { ChipRow, Group } from '@/dev/demo/Group';
-import { MomentTimeline } from '@/dev/demo/MomentTimeline';
+import { Group } from '@/dev/demo/Group';
 import { Skeleton, WallPhoto } from '@/dev/demo/Overlays';
-import { borderWidth, overlay, radii, size, spacing } from '@/theme/tokens';
-import { useTheme } from '@/theme/useTheme';
+import { MomentCard } from '@/dev/demo/review/MomentCard';
+import { spacing } from '@/theme/tokens';
 
 const stages = [
   { key: 'pose', label: 'Tracking your movement' },
   { key: 'feedback', label: 'Writing your feedback' },
 ] as const;
 
-// Screen 14: what went well first, then at most 3 key moments (no technique scores: a number
-// out of 100 read as a rating of you, Dec 2026) with "Show me" ghost, one drill, thumbs up/down per point (rule 8, technique-review.md).
+// Screen 14 (D44): one win, one main fix, one drill, with up to two more moments collapsed.
+// No scores (D41). The primary action is the next attempt, not sharing.
 export default function Results() {
   const [state, setState] = useAiState('ready');
-  const { age } = useDemo();
-  const retake = () => router.replace('/_dev/demo/capture');
+  const { age, stopped, setStopped, setFocus } = useDemo();
+  const retake = () => router.replace('/_dev/demo/capture?mode=video');
+  // Asked before the feedback (D43), so the feedback can't steer the answer.
+  const asking = state === 'ready' && stopped === null;
+  const reviewing = state === 'ready' && stopped !== null;
+  const filmNext = () => {
+    setFocus({ problem: reviewProblem, cue: moments[0].cue });
+    retake();
+  };
 
   return (
     <DemoScreen
       title="Your climb"
-      subtitle="Yellow problem · V4"
+      subtitle={reviewProblem}
       headerRight={<StatePicker value={state} onChange={setState} />}
+      footer={reviewing ? <Button label="Film the next go" onPress={filmNext} /> : undefined}
     >
       {state === 'loading' ? (
         <LoadingPanel stages={stages} hint="Almost there." onDone={() => setState('ready')} />
       ) : null}
       {state === 'low' ? (
         <LowConfidencePanel
-          message="We lost track of you halfway up. Try filming from further back so your whole body stays in frame?"
+          message="We could not see this clearly: we lost track of you halfway up. Film from further back so your whole body stays in frame."
           primary={{ label: 'Film again', onPress: retake }}
           secondary={{ label: 'See partial feedback', onPress: () => setState('ready') }}
         />
@@ -64,35 +79,63 @@ export default function Results() {
           action={{ label: 'Film again', onPress: retake }}
         />
       ) : null}
-      {state === 'ready' ? <Review /> : null}
-      {/* Opens New post with the clip, title, gym and grade. Nothing is shared until they tap Share. */}
-      {state === 'ready' && crewAllowed(age) ? (
-        <Button
-          label="Share this climb"
-          variant="secondary"
-          onPress={() => router.push('/_dev/demo/crew/new?from=review')}
-        />
+      {asking ? <StoppedQuestion onAnswer={setStopped} /> : null}
+      {reviewing ? (
+        <>
+          <Review />
+          <View style={styles.after}>
+            {/* Chalky hands mis-tap, so the answer can be changed. */}
+            <Button
+              label={stopped === SKIPPED ? 'Say what stopped you' : `You said: ${stopped}. Change`}
+              variant="ghost"
+              onPress={() => setStopped(null)}
+            />
+            {/* Opens New post with the clip, title, gym and grade. Nothing is shared until they tap Share. */}
+            {crewAllowed(age) ? (
+              <Button
+                label="Share this climb"
+                variant="secondary"
+                onPress={() => router.push('/_dev/demo/crew/new?from=review')}
+              />
+            ) : null}
+          </View>
+        </>
       ) : null}
     </DemoScreen>
   );
 }
 
+const SKIPPED = 'skipped';
+
+function StoppedQuestion({ onAnswer }: { onAnswer: (answer: string) => void }) {
+  return (
+    <Group title="What stopped you?" note="One tap. It helps us read your pauses.">
+      <View style={styles.reasons} role="group" aria-label="What stopped you?">
+        {stopReasons.map((r) => (
+          <Button key={r} label={r} variant="secondary" onPress={() => onAnswer(r)} />
+        ))}
+      </View>
+      <Button label="Skip" variant="ghost" onPress={() => onAnswer(SKIPPED)} />
+    </Group>
+  );
+}
+
 function Review() {
   const [skeleton, setSkeleton] = useState(true);
-  const [shown, setShown] = useState<Moment | null>(null);
+  const [more, setMore] = useState(false);
+  const [main, ...extra] = moments;
 
   return (
     <>
       <View style={styles.videoGroup}>
-        <Comparison moment={shown} skeleton={skeleton} />
-        <MomentTimeline
-          count={moments.length}
-          active={shown ? moments.indexOf(shown) : null}
-          onPick={(i) => setShown(shown === moments[i] ? null : moments[i])}
-        />
+        <WallPhoto
+          crop={climberCrop}
+          label={`Your climbing video${skeleton ? ' with your movement drawn on it' : ''}`}
+        >
+          {skeleton ? <Skeleton pose={climberPose} /> : null}
+        </WallPhoto>
         <View style={styles.videoBar}>
           <Chip label="Skeleton" selected={skeleton} onToggle={setSkeleton} />
-          {shown ? <Legend /> : null}
         </View>
       </View>
 
@@ -103,13 +146,11 @@ function Review() {
         </Card>
       </Group>
 
-      <Group title="3 things to try">
-        {moments.map((m, i) => (
-          <MomentCard key={m.id} number={i + 1} moment={m} />
-        ))}
+      <Group title="Try this next">
+        <MomentCard moment={main} />
       </Group>
 
-      <Group title="Drill for next session">
+      <Group title="Drill">
         <Card style={styles.card}>
           <Text variant="headline">{drill.title}</Text>
           <Text variant="body" color="textSecondary">
@@ -117,159 +158,33 @@ function Review() {
           </Text>
         </Card>
       </Group>
-    </>
-  );
-}
 
-// One frame with the climber's pose in white. With a moment, a blue ghost starts in that pose
-// and moves into the suggested one.
-function Comparison({ moment, skeleton = true }: { moment: Moment | null; skeleton?: boolean }) {
-  return (
-    <WallPhoto
-      crop={climberCrop}
-      badge={
-        <Material variant="regular" style={styles.time}>
-          <Text variant="numeric">{formatTimestamp(moment?.at ?? 0)}</Text>
-        </Material>
-      }
-      label={
-        moment
-          ? `Video at ${formatTimestamp(moment.at)}, your pose in white and the suggested position in blue`
-          : `Your climbing video${skeleton ? ' with your movement drawn on it' : ''}`
-      }
-    >
-      {skeleton || moment ? <Skeleton pose={climberPose} /> : null}
-      {moment ? <Skeleton key={moment.id} pose={moment.ghost} from={climberPose} ghost /> : null}
-    </WallPhoto>
-  );
-}
-
-// The swatches use the overlay's own colors, so they match what's on the photo.
-function Legend() {
-  return (
-    <View
-      style={styles.legend}
-      accessible
-      aria-label="Legend: white is you, the blue ghost is the suggested position"
-    >
-      <View aria-hidden style={[styles.swatch, { backgroundColor: overlay.skeleton.color }]} />
-      <Text variant="footnote" color="textSecondary">
-        You
-      </Text>
-      <View aria-hidden style={[styles.swatch, { backgroundColor: overlay.ghost.color }]} />
-      <Text variant="footnote" color="textSecondary">
-        Suggested
-      </Text>
-    </View>
-  );
-}
-
-// "Show me" opens the comparison inside the card, because by the time you get down here the
-// video at the top is off screen.
-function MomentCard({ moment, number }: { moment: Moment; number: number }) {
-  const { colors } = useTheme();
-  const toast = useToast();
-  const [active, setActive] = useState(false);
-  const [vote, setVote] = useState<'up' | 'down' | null>(null);
-  return (
-    <Card style={styles.card}>
-      <View style={styles.momentHead}>
-        {/* The same number as its dot on the timeline. */}
-        <View aria-hidden style={[styles.number, { backgroundColor: colors.accent }]}>
-          <Text variant="headline" dense color="onAccent">
-            {number}
-          </Text>
-        </View>
-        <Text variant="headline" style={styles.momentTitle}>
-          {moment.title}
-        </Text>
-        <Text variant="numeric" color="textSecondary">
-          {formatTimestamp(moment.at)}
+      <View style={styles.notVisible}>
+        <Icon name="eye-off-outline" size="sm" />
+        <Text variant="subhead" color="textSecondary" style={styles.notVisibleText}>
+          {notVisible}
         </Text>
       </View>
-      <Text variant="body" color="textSecondary">
-        {moment.detail}
-      </Text>
-      {active ? (
-        <View style={styles.videoGroup}>
-          <Comparison moment={moment} />
-          <Legend />
-        </View>
-      ) : null}
-      <View style={styles.momentActions}>
-        <Button
-          label={active ? 'Hide' : 'Show me'}
-          variant="secondary"
-          compact
-          accessibilityLabel={
-            active ? `Hide the suggested position for ${moment.title}` : `Show me: ${moment.title}`
-          }
-          onPress={() => setActive(!active)}
+
+      <ListSection>
+        <ListRow
+          label="More from this climb"
+          detail={`${extra.length} more moments`}
+          expanded={more}
+          onPress={() => setMore(!more)}
         />
-        <ChipRow label="Was this right?" single>
-          <Chip
-            label="This was right"
-            single
-            icon="thumbs-up-outline"
-            iconSelected="thumbs-up"
-            selected={vote === 'up'}
-            onToggle={() => {
-              setVote('up');
-              toast({ message: 'Thanks for the feedback.', tone: 'success' });
-            }}
-          />
-          <Chip
-            label="This was wrong"
-            single
-            icon="thumbs-down-outline"
-            iconSelected="thumbs-down"
-            selected={vote === 'down'}
-            onToggle={() => {
-              setVote('down');
-              toast({ message: "Thanks. We'll use it to improve.", tone: 'success' });
-            }}
-          />
-        </ChipRow>
-      </View>
-    </Card>
+      </ListSection>
+      {more ? extra.map((m) => <MomentCard key={m.id} moment={m} />) : null}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   videoGroup: { gap: spacing.sm },
-  videoBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  time: {
-    position: 'absolute',
-    bottom: spacing.sm,
-    left: spacing.sm,
-    borderRadius: radii.full,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-  },
-  legend: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  swatch: {
-    width: spacing.sm,
-    height: spacing.sm,
-    borderRadius: radii.full,
-    borderWidth: borderWidth.hairline,
-    borderColor: overlay.outline,
-  },
-  number: {
-    width: size.betaDot,
-    height: size.betaDot,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.full,
-  },
+  videoBar: { flexDirection: 'row' },
   card: { gap: spacing.xs },
-  momentHead: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  momentTitle: { flex: 1 },
-  momentActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
-    marginTop: spacing.xs,
-  },
+  reasons: { gap: spacing.xs },
+  notVisible: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  notVisibleText: { flex: 1 },
+  after: { gap: spacing.xs },
 });

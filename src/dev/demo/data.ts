@@ -246,61 +246,96 @@ export const climberPose: Pose = {
 // Zooms in on the climber, so the skeleton is big enough to read.
 export const climberCrop: Crop = { x: 0.32, y: 0.68, zoom: 1.9 };
 
+// The problem the sample review is about.
+export const reviewProblem = 'Yellow problem · V4';
+
 export type Moment = {
   id: string;
   at: number; // seconds into the trimmed clip
   title: string;
-  detail: string;
-  ghost: Pose; // the suggested better position ("Show me")
+  seen: string; // one sentence: only what a camera behind the climber can see (D42)
+  cue: string; // 12 words or fewer (D44)
+  limbs: BetaMove['limb'][]; // highlighted on the frame
+  pose: Pose; // what you did
+  ghost: Pose; // "One to try" (D53): one suggestion, not a verdict
 };
 
+// The first is the one main fix; the rest wait behind "More from this climb" (D44).
 export const moments: Moment[] = [
   {
     id: 'm1',
     at: 7,
-    title: 'Hips away from the wall on move 4',
-    detail:
-      'Your hips stayed square to the wall as you reached right. Turning your left hip in brings the crimp closer and saves your arms.',
+    title: 'Right foot reset on the yellow foothold',
+    seen: 'Your right foot landed, came off and landed again before you moved up.',
+    cue: 'Watch your toe until it lands, then trust it.',
+    limbs: ['RF'],
+    // The toe just off the hold it was aiming for.
+    pose: { ...climberPose, rAnkle: { x: 0.43, y: 0.735 } },
+    // Head turned down toward that foot, hips over it.
     ghost: {
       ...climberPose,
-      lHip: { x: 0.31, y: 0.665 },
-      rHip: { x: 0.35, y: 0.675 },
-      lShoulder: { x: 0.3, y: 0.56 },
-      rShoulder: { x: 0.345, y: 0.56 },
+      head: { x: 0.33, y: 0.53 },
+      lHip: { x: 0.31, y: 0.69 },
+      rHip: { x: 0.35, y: 0.69 },
     },
   },
   {
     id: 'm2',
     at: 14,
-    title: 'Bent left arm while resting',
-    detail:
-      'You rested for 4 seconds with your left arm bent. Hang on a straight arm so the bones take the load, not your biceps.',
-    ghost: { ...climberPose, lElbow: { x: 0.271, y: 0.535 } }, // on the shoulder-wrist line
+    title: 'Long pause on bent arms',
+    seen: 'You stayed still for 4 seconds with both elbows clearly bent.',
+    cue: 'Pausing? Drop your hips and let your arms hang straight.',
+    limbs: ['LH', 'RH'],
+    pose: climberPose,
+    // Elbows on the shoulder-to-wrist line, hips lower on bent legs.
+    ghost: {
+      ...climberPose,
+      lElbow: { x: 0.272, y: 0.543 },
+      rElbow: { x: 0.352, y: 0.558 },
+      lShoulder: { x: 0.29, y: 0.585 },
+      rShoulder: { x: 0.335, y: 0.585 },
+      lHip: { x: 0.295, y: 0.715 },
+      rHip: { x: 0.335, y: 0.715 },
+      lKnee: { x: 0.255, y: 0.78 },
+      rKnee: { x: 0.39, y: 0.725 },
+    },
   },
   {
     id: 'm3',
     at: 22,
-    title: 'Pause before the top move',
-    detail:
-      'You hesitated twice before going for the finish. Pick your foot, breathe out, and commit on the first try.',
-    // Sink lower on bent legs before the move, ready to drive up.
-    ghost: {
-      ...climberPose,
-      lHip: { x: 0.3, y: 0.72 },
-      rHip: { x: 0.34, y: 0.72 },
-      lKnee: { x: 0.255, y: 0.785 },
-      rKnee: { x: 0.39, y: 0.73 },
-    },
+    title: 'Left foot cut loose on the reach',
+    seen: 'Your left foot came off as you reached up, on a move you did not swing into.',
+    cue: 'Press down through your left toe while you reach.',
+    limbs: ['LF'],
+    pose: { ...climberPose, lKnee: { x: 0.25, y: 0.77 }, lAnkle: { x: 0.245, y: 0.845 } },
+    ghost: climberPose,
   },
 ];
 
-export const wentWell =
-  'Quiet, precise feet on the first four moves: each foot landed once and stayed put.';
+export const wentWell = 'You moved your hips over your left foot before reaching right.';
 export const drill = {
   title: 'Silent feet',
   detail:
-    'Climb 3 easy problems placing every foot without a sound. It trains you to look at each foothold until your toe is on it.',
+    'On 3 easy problems, staying low on the wall, place each foot without a sound. Look at the hold until your toe is on it.',
 };
+// One limb the camera couldn't follow, said out loud rather than guessed at.
+export const notVisible =
+  'Your right hand was hidden behind your body from 0:18 to 0:20, so nothing here is about it.';
+
+export const stopReasons = [
+  'Pumped',
+  'Slipped',
+  'Not sure of the beta',
+  'Nervous',
+  'Too far',
+  'I topped it',
+] as const;
+export const wrongReasons = [
+  'Wrong moment',
+  'Wrong limb',
+  'Lost track of me',
+  "Advice didn't fit",
+] as const;
 
 // --- Home: this week ---
 // Sample sessions on Monday and Wednesday, the same days as the history below.

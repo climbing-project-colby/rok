@@ -271,6 +271,8 @@ export const overlay = {
   // The Review figure (D30): a soft top-to-bottom gradient, `color` to `shade`.
   skeleton: { color: brand.white, shade: '#D9DFEA', opacity: 0.78 },
   ghost: { color: '#4C8DF6', shade: brand.blue, opacity: 0.62 },
+  // The limb a review moment is about: blue with a white edge, ringed at the hand or foot.
+  highlight: { color: brand.blue, edge: brand.white, width: 3, ring: 10 },
 } as const;
 
 // --- Spacing: 8-pt grid. ---

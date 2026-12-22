@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useState, type ReactNode } from 'react';
 import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
@@ -14,9 +14,9 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 
-import Svg, { Defs, LinearGradient, Path as SvgPath, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Path as SvgPath, Stop } from 'react-native-svg';
 
-import { coverPoint } from '@/components/overlay/BetaDots';
+import { coverPoint, type BetaMove } from '@/components/overlay/BetaDots';
 import { GlassBackdrop } from '@/components/ui';
 import { borderWidth, motion, overlay, radii, size } from '@/theme/tokens';
 
@@ -25,6 +25,7 @@ import { bodyParts, mixPose, PART_COUNT } from './bodyShape';
 import { cropRect, type Crop } from './PhotoCrop';
 
 type Box = { width: number; height: number };
+type Limb = BetaMove['limb'];
 
 // The sample wall, cover-fitted, with overlays on top. One accessible image: `label` says what
 // the overlays show, so the dots and lines themselves stay hidden from screen readers.
@@ -120,16 +121,18 @@ export function HoldOutlines({ holds, selected }: { holds: Hold[]; selected: Set
 // The climber's body from photo-space joints (decision D30): one smooth silhouette with tapered
 // limbs, a shaped torso and an oval head (bodyShape.ts), with a thin ink outline so it reads on
 // any wall. `ghost` draws the suggested pose in the accent color at the ghost opacity ("solid =
-// you, ghost = better", technique-review.md). With `from`, it starts in that pose and moves into
+// you, ghost = One to try", D53). `highlight` marks the limbs a moment is about. With `from`, it starts in that pose and moves into
 // its own, once. With Reduce Motion it's just there.
 export function Skeleton({
   pose,
   from,
   ghost = false,
+  highlight,
 }: {
   pose: Pose;
   from?: Pose;
   ghost?: boolean;
+  highlight?: Limb[];
 }) {
   const { box, onLayout } = useBox();
   const reduced = useReducedMotion();
@@ -208,6 +211,10 @@ export function Skeleton({
                   fill={`url(#${gradientId})`}
                 />
               ))}
+              {/* Over the figure, along the limb, ending in a ring on the hand or foot. */}
+              {highlight?.map((limb) => (
+                <LimbMark key={limb} joints={LIMB_JOINTS[limb].map((j) => end[j])} />
+              ))}
             </Svg>
             {MARKED.map((j) => (
               <JointDot
@@ -255,6 +262,47 @@ function BodyPart({
     />
   ) : (
     <AnimatedPath animatedProps={props} fill={fill} />
+  );
+}
+
+const LIMB_JOINTS: Record<Limb, Joint[]> = {
+  LH: ['lShoulder', 'lElbow', 'lWrist'],
+  RH: ['rShoulder', 'rElbow', 'rWrist'],
+  LF: ['lHip', 'lKnee', 'lAnkle'],
+  RF: ['rHip', 'rKnee', 'rAnkle'],
+};
+
+// A white edge under the blue, so it reads on the white figure and on the wall.
+function LimbMark({ joints }: { joints: { x: number; y: number }[] }) {
+  const d = joints.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+  const tip = joints[joints.length - 1];
+  const { color, edge, width, ring } = overlay.highlight;
+  return (
+    <>
+      {[
+        { stroke: edge, extra: borderWidth.thick * 2 },
+        { stroke: color, extra: 0 },
+      ].map(({ stroke, extra }) => (
+        <Fragment key={stroke}>
+          <SvgPath
+            d={d}
+            fill="none"
+            stroke={stroke}
+            strokeWidth={width + extra}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <Circle
+            cx={tip.x}
+            cy={tip.y}
+            r={ring}
+            fill="none"
+            stroke={stroke}
+            strokeWidth={width + extra}
+          />
+        </Fragment>
+      ))}
+    </>
   );
 }
 

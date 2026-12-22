@@ -260,3 +260,11 @@ A dev-only concept for a social tab: a feed, posts with comments, finding and ap
 - **Profile:** the hero is in `profile.tsx`.
 - **Font:** Fraunces SemiBold via `@expo-google-fonts/fraunces` (`TitleFont.tsx`, `titleFamily` in `tokens.ts`). `assets/fonts/BricolageGrotesque-*` is no longer used.
 - **Hub:** screens recaptured on Dec 2 (light and dark). The GIFs still show the earlier animations, because the browser pane was hidden, which pauses animation.
+
+## Review: one fix, then retry (2026-12-22, upgrade prompt 3)
+
+- Order: "What stopped you?" (skippable, asked before any feedback), video, one win, one main fix with its frame and highlighted limb, drill, a hidden-limb note, then "More from this climb" (collapsed).
+- "Film the next go" opens the video camera with the problem and cue on a card. Sharing is secondary.
+- "Show me" (ghost, "One to try") and "Side by side" are both there, to test which helps more.
+- Sample moments only claim what a camera behind the climber can see (D42): a foot reset, a pause on bent arms, a foot cutting loose.
+- Thumbs down asks one follow-up: Wrong moment, Wrong limb, Lost track of me, Advice didn't fit. Nothing is sent.

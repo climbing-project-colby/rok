@@ -74,7 +74,15 @@ export const defaultProfile: DemoProfile = {
   trainingOptIn: false,
 };
 
+// The one thing to try, carried from a review to the camera.
+export type ReviewFocus = { problem: string; cue: string };
+
 type Ctx = {
+  focus: ReviewFocus | null;
+  setFocus: (focus: ReviewFocus | null) => void;
+  // Answer to "What stopped you?" (D43): null = not asked yet for this clip. Never logged.
+  stopped: string | null;
+  setStopped: (answer: string | null) => void;
   profile: DemoProfile;
   update: (patch: Partial<DemoProfile>) => void;
   reset: () => void;
@@ -92,6 +100,8 @@ export function ageOn(today: Date, year: number, month: number): number {
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState(defaultProfile);
+  const [focus, setFocus] = useState<ReviewFocus | null>(null);
+  const [stopped, setStopped] = useState<string | null>(null);
   // Stable identity, so screens can call it from an effect without re-running it each edit.
   const update = useCallback(
     (patch: Partial<DemoProfile>) => setProfile((p) => ({ ...p, ...patch })),
@@ -101,13 +111,21 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     () => ({
       profile,
       update,
-      reset: () => setProfile(defaultProfile),
+      focus,
+      setFocus,
+      stopped,
+      setStopped,
+      reset: () => {
+        setProfile(defaultProfile);
+        setFocus(null);
+        setStopped(null);
+      },
       age:
         profile.birthYear && profile.birthMonth
           ? ageOn(new Date(), profile.birthYear, profile.birthMonth)
           : null,
     }),
-    [profile, update],
+    [profile, update, focus, stopped],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }

@@ -18,7 +18,7 @@ import { ClimbsTile, HardestTile } from '@/dev/demo/HomeTiles';
 import { sampleToday } from '@/dev/demo/format';
 import { StreakCard } from '@/dev/demo/StreakCard';
 import { weekOf } from '@/dev/demo/week';
-import { radii, spacing, type } from '@/theme/tokens';
+import { radii, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 // Home tab (screen 15), alpine sky (D33): a greeting, the weekly streak card (back by request,
@@ -58,7 +58,7 @@ export default function Home() {
             <ClimbsTile week={week} />
           </View>
 
-          {/* The review that's waiting, as text: the moments ARE the news, not a photo of them. */}
+          {/* The review that's waiting, as text: the one fix IS the news, not a photo of them. */}
           <Card style={styles.review}>
             <View style={styles.reviewHead}>
               <View style={[styles.badge, { backgroundColor: colors.surfaceAlt }]}>
@@ -72,18 +72,13 @@ export default function Home() {
               </View>
             </View>
             <View style={styles.moments}>
-              {moments.map((m, i) => (
-                <View key={m.id} style={styles.moment}>
-                  <MomentNumber n={i + 1} />
-                  <Text variant="subhead" style={styles.momentText} numberOfLines={1}>
-                    {m.title}
-                  </Text>
-                </View>
-              ))}
+              {/* One thing, not a list: the rest wait inside the review (D44). */}
+              <Text variant="footnote" color="textSecondary">
+                Try this next
+              </Text>
+              <Text variant="subhead">{moments[0].cue}</Text>
               <View style={styles.moment}>
-                <View style={styles.momentIcon}>
-                  <Icon name="barbell-outline" size="sm" color={colors.textSecondary} />
-                </View>
+                <Icon name="barbell-outline" size="sm" color={colors.textSecondary} />
                 <Text
                   variant="subhead"
                   color="textSecondary"
@@ -107,27 +102,13 @@ export default function Home() {
             <Shortcut
               icon="videocam-outline"
               title="Review a climb"
-              note="Video → 3 key moments"
+              note="Video → one thing to try"
               onPress={() => router.push('/_dev/demo/capture?mode=video')}
             />
           </View>
         </>
       )}
     </DemoScreen>
-  );
-}
-
-function MomentNumber({ n }: { n: number }) {
-  const { colors } = useTheme();
-  return (
-    <View
-      aria-hidden
-      style={[styles.momentIcon, styles.number, { backgroundColor: colors.accent }]}
-    >
-      <Text variant="caption" dense color="onAccent" style={styles.bold}>
-        {n}
-      </Text>
-    </View>
   );
 }
 
@@ -167,7 +148,6 @@ function Shortcut({
 }
 
 const REVIEW_BADGE = 40; // a review's score badge
-const MOMENT_ICON = 24; // the box a key-moment icon sits in
 const SHORTCUT_ICON = 44; // the icon square on a shortcut tile
 
 const styles = StyleSheet.create({
@@ -184,15 +164,7 @@ const styles = StyleSheet.create({
   },
   moments: { gap: spacing.xs },
   moment: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  momentIcon: {
-    width: MOMENT_ICON,
-    height: MOMENT_ICON,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  number: { borderRadius: radii.full },
   momentText: { flex: 1 },
-  bold: { fontWeight: type.headline.fontWeight },
   shortcut: {
     flex: 1,
     gap: spacing.md,

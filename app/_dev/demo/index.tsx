@@ -67,7 +67,7 @@ const sections: { title: string; note: string; screens: { label: string; href: H
   },
   {
     title: 'Technique Review',
-    note: 'Video → key moments → ghost',
+    note: 'Video → one fix → film again',
     screens: [
       { label: 'Trim & link', href: '/_dev/demo/review/trim' },
       { label: 'Processing', href: '/_dev/demo/review/processing' },
