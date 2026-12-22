@@ -12,10 +12,11 @@ In Profile → Privacy & data, users can set video retention, change their train
 - `docs/design/screens.md` (row 16b)
 
 ## In scope
-- `app/profile/privacy.tsx`: retention (`30d` / `keep` / `delete_now`; minors see only `30d` / `delete_now`), training opt-in (hidden for minors), links to privacy policy + terms, Delete account (Sheet confirmation, type-to-confirm).
+- `app/profile/privacy.tsx`: retention (`30d` / `keep` / `delete_now`; minors, once admitted, see only `30d` / `delete_now`), training opt-in (adults), AI consent withdrawal with a plain sentence on what stops (D50), the review email opt-in (D52), links to privacy policy + terms, Delete account (Sheet confirmation, type-to-confirm).
 - `delete_now` deletes existing raw videos immediately (sets `video_deleted_at`).
 - pg_cron daily job: delete raw videos older than 30 days where retention is `30d`; set `video_deleted_at` (G4). Test with a backdated row.
-- Edge Function `delete-account`: deletes all rows (profiles, body_profiles, scans, reviews, ratings, feedback, jobs) and all storage objects under the user's paths, then the auth user.
+- Edge Function `delete-account`: deletes all rows (profiles, body_profiles, ai_consents, scans, reviews, ratings, feedback, jobs) and all storage objects under the user's paths, plus worker copies, then the auth user.
+- Deletion dates for pose data and route photos follow pending decision P1 once it's settled.
 - pgTAP tests for retention rules for minors.
 
 ## Out of scope

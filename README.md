@@ -7,7 +7,7 @@
 **Your AI bouldering coach. See the beta. Fix your technique.**
 
 Point your phone at a wall and get a suggested sequence sized to your body.<br/>
-Film a climb and get three timestamped moments to work on, with a ghost showing the better position.
+Film a climb and get one win, one thing to try next and a drill, with a ghost showing one position to try.
 
 [![CI](https://github.com/climbing-project-colby/rok/actions/workflows/ci.yml/badge.svg)](https://github.com/climbing-project-colby/rok/actions/workflows/ci.yml)
 ![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
@@ -48,7 +48,7 @@ Photograph a boulder problem. Rok finds the holds, you tap your colour, and it d
 <td width="33%" valign="top">
 
 ### 🎥 Technique Review
-Film yourself on a problem. Rok tracks your body and picks out **three key moments**, at least one of them something you did well. A **ghost** shows the better position at that exact frame.
+Film yourself on a problem. Rok tracks your body and shows **what went well, one main fix and one drill**, each tied to a moment you can check. A **ghost** shows one position to try at that exact frame.
 
 </td>
 <td width="33%" valign="top">
@@ -140,7 +140,7 @@ flowchart LR
         S4[Edge Function]
     end
     subgraph W["🧠 AI worker · Python on Modal"]
-        W1[Hold detection · YOLO]
+        W1[Hold detection · RF-DETR]
         W2[Beta solver]
         W3[Pose and metrics]
         W4[Coaching · Claude]
@@ -166,7 +166,7 @@ flowchart LR
 | Motion | Reanimated 4, Gesture Handler 3, react-native-svg |
 | Glass | `expo-glass-effect` (Liquid Glass on iOS 26 and later) and `expo-blur` (frosted glass elsewhere, `backdrop-filter` on the web) |
 | Backend *(next)* | Supabase: Auth, Postgres with row-level security, Storage, Realtime, Edge Functions, pg_cron |
-| AI worker *(planned)* | Python, FastAPI and uv on Modal (serverless GPU); Ultralytics YOLO, OpenCV, a pose model, and Claude for coaching text |
+| AI worker *(planned)* | Python, FastAPI and uv on Modal (serverless GPU); a permissively licensed hold segmenter (RF-DETR-Seg first), OpenCV, a pose model, and Claude to word setter-approved coaching cards |
 | Contract *(planned)* | JSON Schema in `shared/schemas/`, generating TypeScript types and Pydantic models |
 | Quality | Jest, React Native Testing Library, pytest, pgTAP, and an eval harness for every model or prompt change |
 | Hosting | Vercel for the Phase 1 web app; EAS Build for the native apps in Phase 2 |
@@ -218,9 +218,9 @@ These are non-negotiable, and they're enforced in code, tests and review:
 | | |
 |---|---|
 | 🔒 **Body data stays private** | Height, wingspan and birth date are never logged or sent to analytics. Wingspan photos are deleted right after measuring. Weight is never collected. |
-| 🛡️ **Minors are protected** | Under-13s can't sign up. Climbers aged 13–17 can't upload until a guardian consents, and that is enforced on the server. |
+| 🛡️ **Adults first** | The first test is for adults aged 18 and over, enforced on the server. Teens come later, only after a legal review and with guardian consent. |
 | 🔐 **Row-level security everywhere** | Every table has policies, plus a pgTAP test proving another user can't read it. |
-| 💬 **Honest coaching** | Beta is "suggested", never "best". Feedback includes at least one positive and at most three improvements. |
+| 💬 **Honest coaching** | Beta is "suggested", never "best". Each review leads with a win and one main fix, with no scores out of 100. |
 | 📱 **One codebase, three platforms** | Every feature works in iPhone Safari, Android Chrome and Expo Go. |
 | 🤖 **Every AI screen has every state** | Real progress while loading, low confidence, failure with retry, and empty. |
 

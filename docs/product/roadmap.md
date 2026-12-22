@@ -7,10 +7,10 @@
 ## Phase 0: Foundation (developer only)
 - [ ] Try competitors → `docs/competitors.md` *(human task)*
 - [x] Secure a **partner bouldering gym** + one strong climber/setter to help label the test set
-- [ ] Parental-consent flow for 13–17 + legal review of privacy policy/terms *(legal review is a human task)*
+- [ ] Legal review of privacy policy/terms and AI-vendor consent *(human task)*. The parental-consent flow for 13–17 moves after a lawyer review; Phase 1 is adults 18+ only (D48)
 - [ ] Scaffold app, theme tokens, UI primitives, tab bar
 - [ ] Supabase schema + RLS + storage
-- [ ] Auth + 4-step onboarding with live avatar preview (**this builds the avatar body model early**)
+- [ ] Auth + onboarding with live avatar preview (**this builds the avatar body model early**)
 - [ ] Wingspan photo estimate (in Profile, decision C11). A good **first AI feature to build end to end**: small, self-contained, and it exercises the whole upload → job → worker → result pipeline that the bigger features reuse (decision O4)
 
 ## Phase 0.5: AI prototypes (in a notebook, before any UI)
@@ -20,22 +20,23 @@
 - [ ] LLM feedback prompt with metrics + frames. Have a strong climber grade the feedback
 - **Gate:** if any piece is clearly not good enough, fix or re-scope **before** building UI for it.
 
-## Phase 1: Web PWA test (free, 15–30 climbers, 3–4 weeks)
+## Phase 1: Web PWA test (free, 15–30 invited US adults, 3–4 weeks)
 - [ ] Route Reader end to end (capture → holds → assisted selection → dots → 2D avatar)
 - [ ] Technique Review end to end (record → trim → process → results → ghost)
 - [ ] Ratings everywhere, Sentry, PostHog, privacy policy, deletion
 - [ ] PWA setup + Add-to-Home-Screen guide, deploy
 - [ ] Weekly in-person check-ins at the gym *(human)*
 
-**Success metrics:**
+**Success metrics.** With 15 to 30 testers, these numbers can show a problem but **cannot prove a percentage**: one tester moves a result by 3 to 7 points. Report each as a count out of the group ("9 of 22"), and treat the targets as signals to discuss, not pass marks.
 
 | Metric | Target |
 |---|---|
 | Testers who complete onboarding | ≥ 85% |
 | Testers who use **both** features at least once | ≥ 60% |
-| Testers who return in week 2+ | ≥ 40% |
+| Return visits, reported **separately for weeks 2, 3 and 4**, among testers who climbed that week | ≥ 40% each week |
+| **Coaching claims the setter accepts** (main quality measure, D54) | ≥ 85% of at least 100 checked claims |
 | Beta sequences rated 👍 | ≥ 60% |
-| Technique feedback points rated 👍 | ≥ 70% |
+| Technique feedback points rated 👍 (climber satisfaction, not quality) | ≥ 70% |
 | Median Route Reader time (photo → dots) | < 20 s |
 | Median Technique Review processing | < 90 s |
 | "Would be very disappointed if this went away" | ≥ 40% |

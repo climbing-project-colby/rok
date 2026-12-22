@@ -12,8 +12,8 @@ App and worker errors go to Sentry and key product events go to PostHog, with bo
 - `docs/architecture/conventions.md` (env vars)
 
 ## In scope
-- `src/analytics.ts` wrapper with an allow-list of events and properties (no free-form properties): onboarding_completed, route_scan_started/completed, review_started/completed, rating_submitted, feedback_sent, app_opened (for week-2 retention), and durations for Route Reader and review processing.
-- Sentry in app (web + native) and worker, with `beforeSend` / breadcrumb scrubbing for body fields, birth date, injuries, emails, media URLs.
+- `src/analytics.ts` wrapper with an allow-list of events and properties (no free-form properties): onboarding_completed, route_scan_started/completed, review_started/completed, rating_submitted, feedback_sent, app_opened (for return visits in weeks 2, 3 and 4, reported separately), and durations for Route Reader and review processing.
+- Sentry in app (web + native) and worker, with `beforeSend` / breadcrumb scrubbing for body fields, birth date, free text, emails, media URLs. (No injuries field exists, D49, but the scrubber still drops the key if it ever appears.)
 - Test that a body field in an error payload is removed.
 - `.env.example` updated.
 
@@ -21,7 +21,7 @@ App and worker errors go to Sentry and key product events go to PostHog, with bo
 - Dashboards (step 42).
 
 ## Prompt
-> Do step 40 (`docs/plan/steps/40-sentry-posthog.md`). Read the docs it lists. Add Sentry (app + worker) and PostHog behind an allow-listed `src/analytics.ts`, emitting the events needed for the Phase 1 metrics, with scrubbing that provably removes body data, birth date, injuries, and emails. Add a test for the scrubber. Give me commands and a checklist.
+> Do step 40 (`docs/plan/steps/40-sentry-posthog.md`). Read the docs it lists. Add Sentry (app + worker) and PostHog behind an allow-listed `src/analytics.ts`, emitting the events needed for the Phase 1 metrics, with scrubbing that provably removes body data, birth date, free text, and emails. Add a test for the scrubber. Give me commands and a checklist.
 
 ## Expected files
 - `src/analytics.ts` + tests, Sentry init (app + `worker/`), `.env.example`

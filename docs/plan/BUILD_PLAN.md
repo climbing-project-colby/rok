@@ -27,7 +27,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked
 | 12 | [Onboarding ①: body](steps/12-onboarding-body.md) | 09, 11 | ⬜ |
 | 13 | [Onboarding ②–④](steps/13-onboarding-rest.md) | 12 | ⬜ |
 | 14 | [Profile screen](steps/14-profile-screen.md) | 13 | ⬜ |
-| 15 | [Guardian consent (13–17)](steps/15-guardian-consent.md) 👤 legal review | 09 | ⬜ |
+| 15 | [Guardian consent (13–17)](steps/15-guardian-consent.md) 👤 lawyer review first; moved after Phase 1 (D48) | 09 | ⏸ |
 | 16 | [Worker scaffold](steps/16-worker-scaffold.md) | 01 | ⬜ |
 | 17 | [Shared schemas + typegen](steps/17-shared-schemas.md) | 02, 16 | ⬜ |
 | 18 | [Jobs pipeline end to end (echo job)](steps/18-jobs-pipeline.md) | 07, 17 | ⬜ |
@@ -44,8 +44,8 @@ Mostly worker-only. Notebooks go in `worker/notebooks/`; only proven code is por
 | 22 | [Hold detection](steps/22-hold-detection.md) 👤 labeled gym photos | 21 | ⬜ |
 | 23 | [Beta solver](steps/23-beta-solver.md) 👤 climber grades 20 problems | 22 | ⬜ |
 | 24 | [Spike: pose model](steps/24-spike-pose-model.md) 👤 20 real videos | 21 | ⬜ |
-| 25 | [Technique metrics + key moments](steps/25-technique-metrics.md) | 24 | ⬜ |
-| 26 | [LLM coaching + safety suite](steps/26-llm-coaching.md) 👤 climber grades feedback | 25 | ⬜ |
+| 25 | [Technique events, bands + key moments](steps/25-technique-metrics.md) | 24 | ⬜ |
+| 26 | [Grounded coaching + safety suite](steps/26-llm-coaching.md) 👤 setter approves cards, checks claims | 25 | ⬜ |
 | 27 | [Gate review](steps/27-ai-gate-review.md) 👤 | 22–26 | ⬜ |
 
 ## Phase 1: Web PWA test
@@ -77,7 +77,8 @@ Mostly worker-only. Notebooks go in `worker/notebooks/`; only proven code is por
 ## Human tasks (no step file)
 - 👤 Competitor teardown → `docs/competitors.md` (before Phase 1)
 - 👤 Collect 200–500 labeled gym photos, 30 videos, 20 tape-measured wingspans (before 22–24, 19 eval)
-- 👤 Legal review of consent flow + privacy policy (before minors join; blocks step 15 going live)
+- 👤 Legal review of the privacy policy, terms and AI-vendor consent (before Phase 1). Teen consent is a separate review that must happen before step 15 starts (D48)
+- 👤 Setter reviews and approves the fault card library (before step 26)
 - 👤 Weekly in-person check-ins at the gym (Phase 1)
 
 Phases 2–3 are tracked in `docs/product/roadmap.md` and get step files when Phase 1 ends.
