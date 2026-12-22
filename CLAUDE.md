@@ -14,7 +14,7 @@ Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first
 **On `main`:** steps 01-03 (✅), steps 04, 05 and 05b code (🟨, real-device checks still open, see below), step 07 (✅: `locations`, `profiles`, `body_profiles` with RLS, under-18 guards, 21 pgTAP tests, applied to the hosted dev project per D2; app client in `src/lib/supabase.ts` / `supabase.native.ts`), and the dev-only product demo (PRs #7 to #9).
 **Still open for 04, 05, 05b:** checks on real phones (Expo Go, iPhone Safari, Android Chrome): gallery parity, slider drag, sheet clears the home indicator, haptics, Liquid Glass on iOS 26, Reduce Transparency, and FPS readings. The demo screens also still need real-device checks (`docs/plan/ui-revamp.md`).
 **Dev-only product demo** of every Phase 1 screen (sample data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It includes **Crew**, a demo-only concept (S1). Never import `src/dev/` from product code. **Home highlights (D8, D9, D21)** use sample data only; don't build them in the real app until pending decision H1 is settled.
-**Research decisions D41–D54 (Dec 22, 2026)** are logged, and the docs and step files follow them: bands not scores, setter-approved fault cards, adults-only Phase 1 (step 15 paused), AI-vendor consent. In the demo, the review follows D43, D44 and D53 (upgrade prompt 3: one fix, then "Film the next go"); Home and Profile follow D41, D51 and D55 (prompt 4: next-session focus and one-session streak; "Top x%" rankings stay by choice); onboarding follows D56 (prompt 5: an example first, a 6-screen Essentials part, climber type optional); Crew follows D57 (prompt 6: proud moment first, hidden grades, cheers only by default; pilot plan in `docs/product/crew-pilot.md`). AI consent, adults-only and a minimal `jobs` table are written in `20261222120000_ai_consent.sql` (prompt 7) but **not applied** to the hosted project; data map in `docs/policies/`. 18 draft coaching cards (prompt 8) are in `shared/fault_cards/`, **none approved**; the setter reviews `docs/coaching/setter-review.md`.
+**Research decisions D41–D54 (Dec 22, 2026)** are logged, and the docs and step files follow them: bands not scores, setter-approved fault cards, adults-only Phase 1 (step 15 paused), AI-vendor consent. In the demo, the review follows D43, D44 and D53 (upgrade prompt 3: one fix, then "Film the next go"); Home and Profile follow D41, D51 and D55 (prompt 4: next-session focus and one-session streak; "Top x%" rankings stay by choice); onboarding follows D56 (prompt 5: an example first, a 6-screen Essentials part, climber type optional); Crew follows D57 (prompt 6: proud moment first, hidden grades, cheers only by default; pilot plan in `docs/product/crew-pilot.md`). AI consent, adults-only and a minimal `jobs` table are written in `20261222120000_ai_consent.sql` (prompt 7) but **not applied** to the hosted project; data map in `docs/policies/`. 18 draft coaching cards (prompt 8) are in `shared/fault_cards/`, **none approved**; the setter reviews `docs/coaching/setter-review.md`. Steps 16, 17 and 21 are 🟨: `worker/` runs locally (not yet on Modal), `npm run schemas` generates both sides, and the eval harness has only a made-up suite; their CI jobs have not run.
 **Next: step 06** once 04, 05 and 05b are ✅ (step 08 needs 06 + 07).
 **Gotchas:**
 - Use `aria-*` props, not `accessibilityState` (react-native-web ignores it).
@@ -66,7 +66,7 @@ Update this line and the Commands section at the end of every step.
 13. **`src/avatar/` stays renderer-agnostic:** joints, poses, and corrections only, no drawing code.
 14. **Metric only** in DB, schemas, and worker. Image coordinates are normalized 0–1. Limbs are `LH | RH | LF | RF`.
 
-## Commands *(app verified in step 02; Supabase/worker verify in steps 07, 16)*
+## Commands *(app verified in step 02; Supabase/worker verified in steps 07, 16; Modal not yet)*
 ```bash
 npm install && npx expo start          # app (press w for web); --tunnel for phone camera (HTTPS)
 npx expo install <pkg>                 # add packages (dev: npx expo install <pkg> "--" --save-dev)
@@ -74,7 +74,7 @@ npm run lint && npm run typecheck && npm test   # npm run format fixes Prettier/
 npm run schemas                        # regenerate TS + Pydantic types
 npx supabase db push --remote          # hosted dev project, no Docker (D2); pgTAP runs in CI only
 cd worker && uv sync && uv run ruff check . && uv run pytest
-uv run python -m eval.run              # before model/prompt changes
+uv run python -m eval.run --suite dummy   # real suites arrive in steps 22-26
 ```
 Full reference: `docs/dev/setup-windows.md`.
 

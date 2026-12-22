@@ -29,7 +29,7 @@ npm run typecheck           # tsc --noEmit
 npm test                    # jest (jest-expo preset)
 npx expo-doctor             # dependency/config health check
 npx expo export -p web      # web build into dist/ (deployed by Vercel)
-npm run schemas             # (planned, step 17) regenerate TS + Python types from shared/schemas
+npm run schemas             # regenerate TS + Python types from shared/schemas (needs uv)
 
 # Supabase: hosted dev project, no Docker (decision D2). CLI v3 uses --remote, not --linked.
 npx supabase migration new <name>          # create supabase/migrations/<timestamp>_<name>.sql
@@ -43,6 +43,8 @@ uv sync
 uv run ruff check . && uv run ruff format --check .
 uv run pytest
 uv run python -m eval.run   # eval suite — required before model/prompt changes
+uv run uvicorn app:web --reload   # run locally: http://127.0.0.1:8000/health
+uv run modal setup          # once, signs in to your Modal account
 uv run modal serve app.py   # dev deploy; `modal deploy app.py` for prod
 ```
 

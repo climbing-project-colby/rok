@@ -28,8 +28,8 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked
 | 13 | [Onboarding ②–④](steps/13-onboarding-rest.md) | 12 | ⬜ |
 | 14 | [Profile screen](steps/14-profile-screen.md) | 13 | ⬜ |
 | 15 | [Guardian consent (13–17)](steps/15-guardian-consent.md) 👤 lawyer review first; moved after Phase 1 (D48) | 09 | ⏸ |
-| 16 | [Worker scaffold](steps/16-worker-scaffold.md) | 01 | ⬜ |
-| 17 | [Shared schemas + typegen](steps/17-shared-schemas.md) | 02, 16 | ⬜ |
+| 16 | [Worker scaffold](steps/16-worker-scaffold.md) | 01 | 🟨 |
+| 17 | [Shared schemas + typegen](steps/17-shared-schemas.md) | 02, 16 | 🟨 |
 | 18 | [Jobs pipeline end to end (echo job)](steps/18-jobs-pipeline.md) | 07, 17 | ⬜ |
 | 19 | [Wingspan estimate: worker](steps/19-wingspan-worker.md) | 18 | ⬜ |
 | 20 | [Wingspan estimate: Profile UX](steps/20-wingspan-profile-ux.md) | 14, 19 | ⬜ |
@@ -40,7 +40,7 @@ Mostly worker-only. Notebooks go in `worker/notebooks/`; only proven code is por
 
 | # | Step | Depends on | Status |
 |---|---|---|---|
-| 21 | [Eval harness](steps/21-eval-harness.md) | 16 | ⬜ |
+| 21 | [Eval harness](steps/21-eval-harness.md) | 16 | 🟨 |
 | 22 | [Hold detection](steps/22-hold-detection.md) 👤 labeled gym photos | 21 | ⬜ |
 | 23 | [Beta solver](steps/23-beta-solver.md) 👤 climber grades 20 problems | 22 | ⬜ |
 | 24 | [Spike: pose model](steps/24-spike-pose-model.md) 👤 20 real videos | 21 | ⬜ |
