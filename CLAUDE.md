@@ -11,9 +11,10 @@ Read this every session. Then read **only** the docs your current step lists. In
 Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first** and native later. Python AI worker on Modal. Supabase for auth, db, storage, and realtime. The developer works on Windows.
 
 ## Current status
-**Steps 03–04 code is on `main`. Step 05** is in PR #5 (Sheet, Toast, Slider, ProgressSteps; Reanimated 4 + Gesture Handler 3). **Step 05b in progress** on `feat/glass-materials`, branched from 05: glass materials per decision D1 (`Material`, `GlassBackdrop`, `useReduceTransparency`, toast on glass, `Button variant="glass"`, `Sheet material="glass"`). The contrast floor is unit-tested and measured ≥ 6:1 over the gym-wall photo in headless Edge. Still needed on real devices for 04–05b: Expo Go, haptics, home indicator, Liquid Glass on iOS 26, and FPS readings.
-**Dec 3 (D34–D39), on `feat/apple-look`:** Your Route removed, Profile days heatmap + Technique list, Crew redesign (composer, comments, Instagram-style people and profiles), the woman climber and the "which climber is you" question, holds 64 apart so the climber looks human, intentional haptics (D35 lists every spot), and sign-in's top-out scene.
-**The glass look with pen accents (D6)**, the onboarding redesign and livelier demo (D18–D21) and the new Welcome and sign-in screens are uncommitted on `feat/apple-look`; still need real-device checks (`docs/plan/ui-revamp.md`).
+**On `main`:** steps 01-03 (✅), steps 04, 05 and 05b code (🟨, real-device checks still open, see below), step 07 (✅: `locations`, `profiles`, `body_profiles` with RLS, under-18 guards, 21 pgTAP tests, applied to the hosted dev project per D2; app client in `src/lib/supabase.ts` / `supabase.native.ts`), and the dev-only product demo (PRs #7 to #9).
+**Still open for 04, 05, 05b:** checks on real phones (Expo Go, iPhone Safari, Android Chrome): gallery parity, slider drag, sheet clears the home indicator, haptics, Liquid Glass on iOS 26, Reduce Transparency, and FPS readings. The demo screens also still need real-device checks (`docs/plan/ui-revamp.md`).
+**Dev-only product demo** of every Phase 1 screen (sample data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It includes **Crew**, a demo-only concept (S1). Never import `src/dev/` from product code. **Home highlights (D8, D9, D21)** use sample data only; don't build them in the real app until pending decision H1 is settled.
+**Next: step 06** once 04, 05 and 05b are ✅ (step 08 needs 06 + 07).
 **Gotchas:**
 - Use `aria-*` props, not `accessibilityState` (react-native-web ignores it).
 - Use shared-value `.get()`/`.set()`, not `.value =` (React compiler lint).
@@ -32,16 +33,10 @@ Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first
 - Pass the corner radius to `Material` itself, not only its parent (web blur corners).
 - pgTAP runs only in CI (`db` job). Supabase CLI v3: use `--remote` (not `--linked`); read-only `db query --remote` needs `--read-only`.
 - The app key is `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase replaced the "anon" key).
-- The repo lives at `C:\dev\cruxshot`, outside OneDrive (decision O3, revised).
-
-**Dev-only product demo** of every Phase 1 screen (mock data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It also has the **Crew** social tab, a demo-only concept (S1). Never import `src/dev/` from product code.
-**Home highlights (D8, D9, D21)** use sample data only. Don't build them in the real app until pending decision H1 is settled.
-**Dec 2026 UI pass:** new title font and clean icons, weekly streak + percentile tiles on Home (sample numbers in `src/dev/demo/percentile.ts`), rank cards (`climb/RankCard.tsx`) for grades on Home, Profile and Crew, History moved to Profile, framed Capture screen, no technique scores on the review, and drag-the-lens on `SegmentedControl` and the tab bar.
-**Dec 2026 round 2:** one climbing move per onboarding answer (no fall at the end), multi-pick "what stops you", round-day picker, birth-date wheels (`WheelPicker`), feet/inches by default, sign-in with fanned rank cards, iOS 26-style lifting lens on `SegmentedControl` and the tab bar (`LiquidLens`, `liquid.held`), and a 2D person instead of a stick skeleton in reviews.
-**Dec 2 round (D23–D27), uncommitted on `feat/apple-look`:** one dripping liquid lens for the tab bar and every segmented control (`useLiquidLens`), Capture follows the mode, a week ring for climbing days, Crew posts as Strava-style sessions, a five-trait climber archetype with "?" help in onboarding, and a full-screen climb pop with more natural climbing. Typecheck and Prettier pass; run `npm run lint && npm test` on Windows (not run).
 - Use `useLiquidLens` for any new selection lens; don't hand-roll another.
 - **Four colors (D33):** white, ink, blue, sky tint. Grade colors only on grade cards, badges and strips; red only on small alerts. No per-screen accent colors.
-**Next: step 06** once 05 and 05b are ✅.
+- The repo lives at `C:\dev\cruxshot`, outside OneDrive (decision O3, revised).
+
 Update this line and the Commands section at the end of every step.
 
 ## How to work a step
