@@ -542,6 +542,14 @@ export const climbSteps: ClimbStep[] = [
   },
 ];
 
+// Two parts (decision D56). Essentials is what the app needs before the first route or video.
+// Everything else builds the climber type, and is offered afterwards, never required.
+const ESSENTIALS = ['figure', 'height', 'wingspan', 'grade', 'gym', 'safety'];
+export const essentialSteps: ClimbStep[] = ESSENTIALS.map((key) =>
+  climbSteps.find((s) => s.key === key)!,
+);
+export const typeSteps: ClimbStep[] = climbSteps.filter((s) => !ESSENTIALS.includes(s.key));
+
 const styles = StyleSheet.create({
   optIn: { gap: spacing.xs, paddingTop: spacing.xl },
 });

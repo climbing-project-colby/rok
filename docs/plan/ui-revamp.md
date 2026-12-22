@@ -275,3 +275,43 @@ A dev-only concept for a social tab: a feed, posts with comments, finding and ap
 - Streak logic is pure and tested in `src/dev/demo/streak.ts`; the constants are starting guesses. The weekly goal is its own row.
 - "Top x%" among all climbers stays (D55, sample numbers). Profile's Technique list shows a band and a fact, never a score (D41).
 - Streak pauses and focus answers live in memory only; H1 is still pending, so no tables.
+
+## Onboarding: show value first (2026-12-22, upgrade prompt 5, D56)
+
+Welcome → "See an example" (`example.tsx`). Essentials (`onboarding`), then the optional climber type (`onboarding?part=type`). Answers are kept for the session.
+
+### What each question changes
+
+| Question | What it changes in the demo |
+|---|---|
+| Which climber is you | The climber drawing (onboarding, Profile, Crew) |
+| Height | Profile's body card; in the real app, reach in suggested beta |
+| Wingspan | Same as height |
+| Hardest grade | Home and Profile grade card, the report |
+| Home gym | Capture's gym button, Profile, new Crew posts |
+| Safety and training opt-in | Stored only; in the real app it gates training use |
+| Experience | **Only shown back on Profile** |
+| Climbing days | Profile's calendar, the report's first session |
+| Flash grade | The report's grade ladder and first session |
+| Strengths, to work on | Climber type, report, Profile's style map |
+| What stops you | Climber type, report focus |
+| Five scenarios | Climber type |
+| Goal grade | The report's grade ladder only |
+| Goals | **Nothing** (only a tag on the onboarding wall) |
+| Stronger hand | **Nothing** (only a tag on the onboarding wall) |
+
+Flagged for a decision: goals, stronger hand and experience.
+
+### Suggested events for step 40 (no body data, no answer values)
+
+| Event | Properties |
+|---|---|
+| `example_viewed` | none |
+| `example_get_started` | none |
+| `onboarding_started` | `part` |
+| `onboarding_step_viewed` | `part`, `step_key`, `index` |
+| `onboarding_step_done` | `part`, `step_key`, `how` (answered or skipped) |
+| `onboarding_left` | `part`, `step_key` |
+| `onboarding_part_done` | `part`, `seconds` |
+| `onboarding_first_action` | `choice` (route, video, type or home) |
+

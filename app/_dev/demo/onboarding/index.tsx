@@ -32,7 +32,13 @@ import { Button, GlassLayer, Icon, PressableScale, Text } from '@/components/ui'
 import { ClimbWall } from '@/dev/demo/climb/ClimbWall';
 import { CLIMB_SINK } from '@/dev/demo/climb/fall';
 import { useFinale } from '@/dev/demo/climb/Finale';
-import { climbSteps, type StepCtx } from '@/dev/demo/climb/questions';
+import { Landing } from '@/dev/demo/climb/Landing';
+import {
+  essentialSteps,
+  typeSteps,
+  type ClimbStep,
+  type StepCtx,
+} from '@/dev/demo/climb/questions';
 import { Report } from '@/dev/demo/climb/Report';
 import { useDemo } from '@/dev/demo/DemoContext';
 import { BackButton } from '@/dev/demo/DemoScreen';
@@ -53,9 +59,7 @@ import {
 } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-const CLIMB = climbSteps.length; // the climb past your answers
-const REPORT = CLIMB + 1;
-const HEIGHT_STEP = climbSteps.findIndex((s) => s.key === 'height');
+const HEIGHT_STEP = essentialSteps.findIndex((s) => s.key === 'height');
 const CLIMB_TITLE = 'Built from your answers';
 // One move per question (D18's first idea, back in Dec 2026): each answer sends the climber one
 // hold up the wall, so the wall rewards every answer instead of all at the end.
@@ -72,6 +76,14 @@ const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
 const CATCH = 0.1; // a hand "catches" a hold when it's 90% of the way there
 
+// Two parts (D56): Essentials ends on "read a route or film a climb"; ?part=type is the optional
+// climber type and ends in the report. Keyed by part, so each starts clean.
+export default function Onboarding() {
+  const params = useLocalSearchParams<{ step?: string; edit?: string; part?: string }>();
+  const part = params.part === 'type' && params.edit !== 'body' ? 'type' : 'essentials';
+  return <Flow key={part} part={part} />;
+}
+
 // Onboarding (decision D20): one question per screen. Each answer opens the wall for a moment
 // and the climber makes one move (tap to skip), so the climb builds up as you go. After the last
 // question they top out, and the report rises over the wall.
@@ -81,14 +93,18 @@ const CATCH = 0.1; // a hand "catches" a hold when it's 90% of the way there
 // move: a screen can hold glass, which can't be faded (D1).
 // ?step=n jumps to a screen (demo hub); ?edit=body is Profile's "Edit": height + wingspan, then
 // straight back.
-export default function Onboarding() {
+function Flow({ part }: { part: 'essentials' | 'type' }) {
   const params = useLocalSearchParams<{ step?: string; edit?: string }>();
   const editing = params.edit === 'body';
+  const steps = part === 'type' ? typeSteps : essentialSteps;
+  const CLIMB = steps.length; // the climb past your answers
+  const REPORT = CLIMB + 1; // the report, or for Essentials the "you're set" page
   // Editing starts at height (step 0 is which climber you are, D37).
   const first = editing
     ? HEIGHT_STEP
     : Math.min(Math.max(Math.floor(Number(params.step)) || 0, 0), REPORT);
-  const { profile, update, age } = useDemo();
+  const { profile, update, age, answered, markAnswered } = useDemo();
+  const [atStart] = useState(answered); // what was answered before this visit
   const { colors, scheme } = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -106,12 +122,16 @@ export default function Onboarding() {
   const track = Math.min(step, CLIMB); // the report isn't on the track: it rises over the climb
   const pos = useSharedValue(track);
   // Questions they've used or answered. Saved answers count when editing, or before a ?step=.
-  const [touched, setTouched] = useState(() =>
-    climbSteps.slice(0, editing ? undefined : first).map((s) => s.key),
-  );
+  const [touched, setTouched] = useState(() => [
+    ...steps.slice(0, editing ? undefined : first).map((s) => s.key),
+    ...atStart,
+  ]);
   const markTouched = useCallback(
-    (key: string) => setTouched((t) => (t.includes(key) ? t : [...t, key])),
-    [],
+    (key: string) => {
+      setTouched((t) => (t.includes(key) ? t : [...t, key]));
+      markAnswered(key);
+    },
+    [markAnswered],
   );
   // A single-choice pick waiting to move on (see pickThenNext).
   const [pending, setPending] = useState<number | null>(null);
@@ -119,12 +139,22 @@ export default function Onboarding() {
   // as the step, so the step effect only has to animate it.
   const [wallOpen, setWallOpen] = useState(false);
 
-  // Every question from here on starts unanswered: the demo's sample profile would otherwise
-  // show answers as already picked. Editing from Profile keeps everything.
+  // Questions not answered yet start unanswered: the demo's sample profile would otherwise show
+  // answers as already picked. Essentials also clears the climber type's, so nothing is guessed.
+  // Editing from Profile keeps everything.
   useEffect(() => {
     if (editing) return;
-    update(Object.assign({}, ...climbSteps.slice(first).map((q) => q.blank ?? {})));
-  }, [editing, first, update]);
+    const open = (q: ClimbStep) => !atStart.includes(q.key);
+    const later = part === 'essentials' ? typeSteps : [];
+    const blanks = [...steps.slice(first), ...later].filter(open).map((q) => q.blank ?? {});
+    const patch = Object.assign({}, ...blanks);
+    update('scenarios' in patch ? { ...patch, typeDone: false } : patch);
+  }, [editing, first, update, part, steps, atStart]);
+
+  // The climber type exists once its questions are done.
+  useEffect(() => {
+    if (part === 'type' && step >= CLIMB) update({ typeDone: true });
+  }, [part, step, CLIMB, update]);
 
   // `from` guards against double taps: a second tap on a screen that's already leaving does
   // nothing.
@@ -137,7 +167,7 @@ export default function Onboarding() {
         ? { step: to, panes: v.panes.includes(pane) ? v.panes : [...v.panes, pane], interlude }
         : v,
     );
-  }, []);
+  }, [CLIMB]);
 
   useEffect(() => {
     const arrived = () => setView((v) => ({ ...v, panes: [Math.min(v.step, CLIMB)] }));
@@ -151,7 +181,7 @@ export default function Onboarding() {
         if (finished) scheduleOnRN(arrived);
       }),
     );
-  }, [track, reduced, pos]);
+  }, [track, reduced, pos, CLIMB]);
 
   // Tell screen readers the screen changed. Nothing else does: it's all one route.
   const announced = useRef(step);
@@ -159,13 +189,19 @@ export default function Onboarding() {
     if (announced.current === step) return;
     announced.current = step;
     AccessibilityInfo.announceForAccessibility(
-      step === REPORT ? 'Your report' : step === CLIMB ? CLIMB_TITLE : climbSteps[step].title,
+      step === REPORT
+        ? part === 'type'
+          ? 'Your report'
+          : 'You’re set up'
+        : step === CLIMB
+          ? CLIMB_TITLE
+          : steps[step].title,
     );
-  }, [step]);
+  }, [step, part, steps, CLIMB, REPORT]);
 
   const next = useCallback(
     (from: number) => {
-      const { key } = climbSteps[from];
+      const { key } = steps[from];
       if (editing && key === 'wingspan') {
         router.back();
         return;
@@ -176,7 +212,7 @@ export default function Onboarding() {
       if (interlude) setWallOpen(true);
       go(from, from + 1, interlude);
     },
-    [editing, go, markTouched, reduced],
+    [editing, go, markTouched, reduced, steps, CLIMB],
   );
 
   // Show the selected answer for a beat before moving on, so the tap visibly "took". The timer
@@ -190,7 +226,7 @@ export default function Onboarding() {
   // --- The climb: one move for each answer pinned to the wall. It doesn't stand in for any work, so it shows no
   // fake progress, and it can be skipped. ---
   // Hold k+1 carries question k's answer. Hold 0 is the start, the last is the finish jug.
-  const tagFor = useMemo(() => climbSteps.map((s) => s.tag(profile)), [profile]);
+  const tagFor = useMemo(() => steps.map((s) => s.tag(profile)), [steps, profile]);
   const answers = tagFor.filter((t): t is string => t !== null);
   const top = CLIMB + 1;
   const start = first === REPORT ? top : Math.min(first, CLIMB);
@@ -248,7 +284,7 @@ export default function Onboarding() {
       setTopped(false);
     }, 0);
     return () => clearTimeout(timer);
-  }, [step, interlude, progress, match, burst, pop, closeWallLater]);
+  }, [step, interlude, progress, match, burst, pop, closeWallLater, CLIMB]);
 
   // The climb: the last move, to the finish jug, then the top-out and the report.
   useEffect(() => {
@@ -297,7 +333,7 @@ export default function Onboarding() {
       clearTimeout(timer);
       clearTimeout(felt);
     };
-  }, [topped, climbing, reduced, match, burst, go]);
+  }, [topped, climbing, reduced, match, burst, go, CLIMB, REPORT]);
 
   // As each hand catches its hold: chalk it, pin the answer, and a solid thud in your hand
   // (D35), so every answer is felt as the climber grabs it.
@@ -341,7 +377,7 @@ export default function Onboarding() {
     if (step !== REPORT) return;
     const timer = setTimeout(raiseReport, 0);
     return () => clearTimeout(timer);
-  }, [step, raiseReport]);
+  }, [step, raiseReport, REPORT]);
   const lowerReport = (then?: () => void) => {
     const done = () => {
       setReportOn(false);
@@ -399,14 +435,14 @@ export default function Onboarding() {
     update,
     minor,
     editing,
-    touched: touched.includes(climbSteps[i].key),
-    touch: () => markTouched(climbSteps[i].key),
+    touched: touched.includes(steps[i].key),
+    touch: () => markTouched(steps[i].key),
     next: () => next(i),
     pickThenNext: () => setPending(i),
     footerSpace,
   });
 
-  const s = step < CLIMB && pending === null ? climbSteps[step] : null;
+  const s = step < CLIMB && pending === null ? steps[step] : null;
   const action = s?.go?.(ctxFor(step)) ?? null;
   const unsure = action ? null : (s?.unsure?.(ctxFor(step)) ?? null);
 
@@ -440,7 +476,7 @@ export default function Onboarding() {
                 )}
               </ClimbPane>
             ) : (
-              <Question index={i} ctx={ctxFor(i)} />
+              <Question step={steps[i]} ctx={ctxFor(i)} />
             )}
           </Pane>
         ))}
@@ -475,7 +511,7 @@ export default function Onboarding() {
               <Button {...unsure} variant="secondary" style={styles.gray} />
             ) : (
               <Button
-                label="Show my report"
+                label={part === 'type' ? 'Show my report' : 'Continue'}
                 variant="secondary"
                 style={styles.gray}
                 onPress={() => {
@@ -496,13 +532,17 @@ export default function Onboarding() {
         >
           {/* Hides the wall. The same mountains, so the page never changes color. */}
           <MountainBackdrop sink={sink} />
-          <Report
-            profile={profile}
-            show={step === REPORT}
-            top={headerHeight}
-            bottom={insets.bottom}
-            onStart={finish}
-          />
+          {part === 'type' ? (
+            <Report
+              profile={profile}
+              show={step === REPORT}
+              top={headerHeight}
+              bottom={insets.bottom}
+              onStart={finish}
+            />
+          ) : (
+            <Landing top={headerHeight} bottom={insets.bottom} onHome={finish} />
+          )}
         </Animated.View>
       ) : null}
 
@@ -650,8 +690,8 @@ function TitleBlock({ title, note, help }: { title: string; note?: string; help?
   );
 }
 
-function Question({ index, ctx }: { index: number; ctx: StepCtx }) {
-  const { title, note, help, fill, body } = climbSteps[index];
+function Question({ step, ctx }: { step: ClimbStep; ctx: StepCtx }) {
+  const { title, note, help, fill, body } = step;
   return (
     <>
       <TitleBlock title={title} note={note} help={help} />

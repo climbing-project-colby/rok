@@ -41,6 +41,7 @@ export type DemoProfile = {
   hand: 'left' | 'right' | 'unsure' | null;
   disclaimerAccepted: boolean;
   trainingOptIn: boolean;
+  typeDone: boolean; // finished the climber-type part; until then no type is shown (D56)
 };
 
 // Sample climber (cm). Named constants: they're body data, not layout sizes.
@@ -74,12 +75,16 @@ export const defaultProfile: DemoProfile = {
   hand: 'right',
   disclaimerAccepted: false,
   trainingOptIn: false,
+  typeDone: true, // the sample climber has one
 };
 
 // The one thing to try, carried from a review to the camera.
 export type ReviewFocus = { problem: string; cue: string };
 
 type Ctx = {
+  // Onboarding questions answered this session, so leaving part way doesn't wipe them.
+  answered: string[];
+  markAnswered: (key: string) => void;
   // The answer to Home's "How did it go?" for the last focus.
   focusResult: FocusAnswer | null;
   setFocusResult: (answer: FocusAnswer | null) => void;
@@ -112,6 +117,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [stopped, setStopped] = useState<string | null>(null);
   const [focusResult, setFocusResult] = useState<FocusAnswer | null>(null);
   const [pauses, setPauses] = useState<Pause[]>([]);
+  const [answered, setAnswered] = useState<string[]>([]);
+  const markAnswered = useCallback(
+    (key: string) => setAnswered((a) => (a.includes(key) ? a : [...a, key])),
+    [],
+  );
   // Stable identity, so screens can call it from an effect without re-running it each edit.
   const update = useCallback(
     (patch: Partial<DemoProfile>) => setProfile((p) => ({ ...p, ...patch })),
@@ -121,6 +131,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     () => ({
       profile,
       update,
+      answered,
+      markAnswered,
       focusResult,
       setFocusResult,
       pauses,
@@ -135,13 +147,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setStopped(null);
         setFocusResult(null);
         setPauses([]);
+        setAnswered([]);
       },
       age:
         profile.birthYear && profile.birthMonth
           ? ageOn(new Date(), profile.birthYear, profile.birthMonth)
           : null,
     }),
-    [profile, update, focus, stopped, focusResult, pauses],
+    [profile, update, answered, markAnswered, focus, stopped, focusResult, pauses],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }

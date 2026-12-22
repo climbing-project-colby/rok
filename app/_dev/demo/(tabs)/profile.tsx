@@ -52,8 +52,13 @@ export default function Profile() {
       {/* Hero on the sky (D33): the climber, your name, and your archetype as a pill. */}
       <View
         style={styles.hero}
-        accessible
-        aria-label={`${profile.name}. ${kind.name}${kind.flavor ? `, ${kind.flavor}` : ''}. ${kind.line}`}
+        // One sentence for screen readers, but never around a button.
+        accessible={profile.typeDone}
+        aria-label={
+          profile.typeDone
+            ? `${profile.name}. ${kind.name}${kind.flavor ? `, ${kind.flavor}` : ''}. ${kind.line}`
+            : undefined
+        }
       >
         <View
           style={[
@@ -66,15 +71,25 @@ export default function Profile() {
         <Text variant="display" dense style={styles.center}>
           {profile.name}
         </Text>
-        <View style={[styles.pill, { backgroundColor: colors.accent }]}>
-          <Text variant="headline" color="onAccent">
-            {kind.name}
-          </Text>
-        </View>
-        <Text variant="subhead" color="textSecondary" style={styles.center}>
-          {kind.flavor ? `${kind.flavor[0].toUpperCase()}${kind.flavor.slice(1)}. ` : ''}
-          {kind.line}
-        </Text>
+        {profile.typeDone ? (
+          <>
+            <View style={[styles.pill, { backgroundColor: colors.accent }]}>
+              <Text variant="headline" color="onAccent">
+                {kind.name}
+              </Text>
+            </View>
+            <Text variant="subhead" color="textSecondary" style={styles.center}>
+              {kind.flavor ? `${kind.flavor[0].toUpperCase()}${kind.flavor.slice(1)}. ` : ''}
+              {kind.line}
+            </Text>
+          </>
+        ) : (
+          <Button
+            label="Find your climber type"
+            variant="secondary"
+            onPress={() => router.push('/_dev/demo/onboarding?part=type')}
+          />
+        )}
       </View>
 
       <View style={styles.section}>
@@ -105,11 +120,14 @@ export default function Profile() {
         <DaysTile days={profile.climbDays} weeks={weeksOf(sampleToday(), climbLog, 4)} />
       </View>
 
-      <Group title="Your styles">
-        <Card>
-          <StyleMap strengths={profile.strengths} weaknesses={profile.weaknesses} show still />
-        </Card>
-      </Group>
+      {/* Styles come from the optional part, so there's nothing to draw before it. */}
+      {profile.typeDone ? (
+        <Group title="Your styles">
+          <Card>
+            <StyleMap strengths={profile.strengths} weaknesses={profile.weaknesses} show still />
+          </Card>
+        </Group>
+      ) : null}
 
       <Group title="Technique" note="From your last 4 reviews.">
         <TechniqueTrends />
