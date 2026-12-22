@@ -9,7 +9,7 @@
 | 2a ➕ | Birth date | `app/(auth)/birth-date.tsx` | Month + year. **Phase 1: under 18 → "this test is for adults" screen** (D48); later, under 13 → block screen (G2a) |
 | 2b ➕ | Guardian email | `app/(auth)/guardian.tsx` | **Deferred (D48), after a lawyer review.** 13–17 only. Sends consent link, explains limited account (G2b, G2c) |
 | 2c ➕ | Terms | `app/(auth)/terms.tsx` | Privacy policy + terms links, accept |
-| 3–6 | Onboarding (4 steps) | `app/(onboarding)/body.tsx`, `level.tsx`, `style.tsx`, `optional.tsx` | ① Height + wingspan (type in / skip, live avatar preview) ② Experience + grade + home gym ③ Style (two groups) + goals ④ Safety disclaimer plus the training-data opt-in (adults only). No injuries question (D49) |
+| 3–6 | Onboarding (4 steps in this spec; the demo has 17 to 22 screens, so the real count is pending ON1) | `app/(onboarding)/body.tsx`, `level.tsx`, `style.tsx`, `optional.tsx` | ① Height + wingspan (type in / skip, live avatar preview) ② Experience + grade + home gym ③ Style (two groups) + goals ④ Safety disclaimer plus the training-data opt-in (adults only). No injuries question (D49) |
 | 7 | Add to Home Screen guide | `app/install.tsx` ➕ | Web only, iPhone Safari, shown once |
 | 8 | Capture: Route photo | `app/(tabs)/capture.tsx` | Camera + framing guide overlay, gym picker chip |
 | 9 | Route: holds detected | `app/route/[id]/holds.tsx` | Photo, hold outlines, color picker chips, tap to add/remove, mark start/top, scale slider |

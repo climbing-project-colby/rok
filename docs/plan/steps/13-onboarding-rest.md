@@ -29,7 +29,7 @@ A new user can finish onboarding: level + home gym, style + goals, and the safet
 - `src/lib/grades.ts` + tests, `src/components/ui/GradeBadge.tsx`
 
 ## Done when
-- [ ] Full onboarding completes in ≤ 4 screens and data persists
+- [ ] Full onboarding completes in the screen count settled in ON1 (4 in this spec) and data persists
 - [ ] No injuries question or field anywhere in onboarding
 - [ ] The DB still rejects `training_data_opt_in = true` for an under-18 row (step 07 guard)
 - [ ] Re-opening the app after finishing goes straight to Home

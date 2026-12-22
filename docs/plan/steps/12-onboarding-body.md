@@ -12,7 +12,7 @@ Onboarding step ① collects height and optional wingspan (type in or skip) in t
 - `docs/policies/privacy-safety.md` (Body data)
 
 ## In scope
-- `app/(onboarding)/_layout.tsx` with `ProgressSteps` (4 steps) and "Skip for now" on optional parts.
+- `app/(onboarding)/_layout.tsx` with `ProgressSteps` (4 steps; settle the real count first, pending ON1) and "Skip for now" on optional parts.
 - `app/(onboarding)/body.tsx`: units toggle (default from device locale, decision C7), height (ft/in or cm), wingspan **Type it in** (with a short "how to measure with a tape" illustration) or **Skip** (wingspan photo is Profile-only, decision C11), live `AvatarPreview`, ape index shown with unit (C12).
 - `src/lib/units.ts` (cm ↔ ft/in, rounding) with unit tests.
 - Save via TanStack Query mutation: `height_cm`, `wingspan_cm` (null if skipped), `wingspan_source` (`manual` / `default`).

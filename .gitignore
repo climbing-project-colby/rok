@@ -71,3 +71,6 @@ desktop.ini
 .claude/settings.local.json
 .posework/
 hub/_to_delete/
+
+# Claude-generated working files (images, notes) that are not part of the app
+Claude outputs/

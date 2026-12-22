@@ -10,7 +10,7 @@ Button, Card, TextField, Chip, and SegmentedControl exist as our own components,
 - `docs/design/design-system.md` (Principles, Custom components, Color rules, Spacing/touch)
 
 ## In scope
-- `Button` (primary = orange fill with **ink** text, secondary, ghost, disabled, loading), `Card` (white on cream / `surface` in dark), `TextField` (label, error, numeric keyboard option), `Chip` (selectable, multi-select friendly), `SegmentedControl`.
+- `Button` (primary = solid blue `accent` with **white** 20 pt bold text per D4, secondary, ghost, disabled, loading), `Card` (solid `surface`, white in light mode / `#1C1C1E` in dark; B1, B2, D7), `TextField` (label, error, numeric keyboard option), `Chip` (selectable, multi-select friendly), `SegmentedControl`.
 - 48 pt minimum touch targets, accessibility roles/labels, haptics on press (native), no-op on web.
 - `app/_dev/gallery.tsx` reachable only in development builds.
 - Component tests (render, press, disabled, selected state).
@@ -29,7 +29,7 @@ Button, Card, TextField, Chip, and SegmentedControl exist as our own components,
 ## Done when
 - [ ] Gallery shows all variants identically on iPhone Safari and Expo Go
 - [ ] No hard-coded colors/sizes (lint rule or grep check)
-- [ ] Ink text on orange, never white
+- [ ] White 20 pt bold text on the blue primary button, never ink (B1, D4)
 - [ ] Tests pass
 - [ ] Standard definition of done in `docs/dev/testing.md`
 - [ ] `BUILD_PLAN.md` status ticked and `CLAUDE.md` "Current status" updated

@@ -29,7 +29,7 @@
 
 ## Onboarding UX rules
 
-Max **4 short screens**, a progress bar, everything editable later in Profile, and a "Skip for now" on optional steps. Show a live **avatar preview that resizes to their height/wingspan** as they type. It's delightful and explains *why* we ask.
+Max **4 short screens** (*the demo's onboarding is much longer, D20 and D26; the real length is undecided, pending ON1 in `decisions.md`*), a progress bar, everything editable later in Profile, and a "Skip for now" on optional steps. Show a live **avatar preview that resizes to their height/wingspan** as they type. It's delightful and explains *why* we ask.
 
 | Step | Contents |
 |---|---|
