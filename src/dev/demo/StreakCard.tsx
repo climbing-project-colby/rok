@@ -1,36 +1,44 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, Icon, Text } from '@/components/ui';
+import { Button, Card, Icon, Sheet, Text } from '@/components/ui';
 import { borderWidth, radii, size, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { MAX_PAUSE_WEEKS, streakCopy, type Streak } from './streak';
 import { type Week } from './week';
 
-// Home's streak, after Duolingo's and Strava's (the two most-copied streak cards), but WEEKLY:
-// a streak counts weeks that hit your goal, so a rest day can never break it (D22). The seven
-// days below show how this week is going, and the line under them says what keeps it alive.
-export function StreakCard({ streak, week, goal }: { streak: number; week: Week; goal: number }) {
+const PAUSE_CHOICES = [2, 4, 8, MAX_PAUSE_WEEKS];
+
+// Home's week (D22, D51): the streak, the seven days, and the weekly goal as its own row. One
+// session keeps the streak; the goal is extra and can never break it.
+export function StreakCard({
+  streak,
+  week,
+  goal,
+  onPause,
+  onResume,
+}: {
+  streak: Streak;
+  week: Week;
+  goal: number;
+  onPause: (weeks: number) => void;
+  onResume: () => void;
+}) {
   const { colors } = useTheme();
-  const met = week.sessions >= goal;
-  const left = Math.max(goal - week.sessions, 0);
-  // This week joins the streak once it hits the goal.
-  const total = streak + (met ? 1 : 0);
-  const headline = total === 0 ? 'Start a streak' : `${total}-week streak`;
-  const note = met
-    ? 'Goal met. This week counts.'
-    : total === 0
-      ? `Climb ${goal} times this week to start one.`
-      : `${left} more ${left === 1 ? 'session' : 'sessions'} this week to keep it.`;
+  const [choosing, setChoosing] = useState(false);
+  const { headline, note } = streakCopy(streak);
+  const paused = streak.status === 'paused';
+  const running = paused || ['safe', 'open', 'repair'].includes(streak.status);
+  const rest = running && !paused ? `Rest weeks ready: ${streak.restWeeks}` : null;
+  const goalLine =
+    week.sessions >= goal ? 'Weekly goal met' : `Weekly goal: ${week.sessions} of ${goal}`;
 
   return (
     <Card style={styles.card}>
-      <View
-        accessible
-        aria-label={`${headline}. ${week.sessions} of ${goal} sessions this week. ${note}`}
-        style={styles.head}
-      >
+      <View accessible aria-label={`${headline}. ${note}`} style={styles.head}>
         <View style={[styles.flame, { backgroundColor: colors.accent }]}>
-          <Icon name="flame" size="lg" color={colors.onAccent} />
+          <Icon name={paused ? 'pause' : 'flame'} size="lg" color={colors.onAccent} />
         </View>
         <View style={styles.headText}>
           <Text variant="title2" style={styles.numbers}>
@@ -71,27 +79,59 @@ export function StreakCard({ streak, week, goal }: { streak: number; week: Week;
         ))}
       </View>
 
-      {/* Goal progress: one segment per session. */}
-      <View aria-hidden style={styles.goal}>
-        {Array.from({ length: goal }, (_, i) => (
-          <View
-            key={i}
-            style={[
-              styles.seg,
-              { backgroundColor: i < week.sessions ? colors.accent : colors.surfaceAlt },
-            ]}
+      {/* The goal: one segment per session. */}
+      <View accessible aria-label={goalLine} style={styles.goalRow}>
+        <Text variant="footnote" color="textSecondary" style={styles.numbers}>
+          {goalLine}
+        </Text>
+        <View aria-hidden style={styles.goal}>
+          {Array.from({ length: goal }, (_, i) => (
+            <View
+              key={i}
+              style={[
+                styles.seg,
+                { backgroundColor: i < week.sessions ? colors.accent : colors.surfaceAlt },
+              ]}
+            />
+          ))}
+        </View>
+      </View>
+
+      {running ? (
+        <View style={styles.foot}>
+          <Text variant="footnote" color="textSecondary">
+            {rest}
+          </Text>
+          <Button
+            label={paused ? 'Resume streak' : 'Pause streak'}
+            variant="ghost"
+            onPress={paused ? onResume : () => setChoosing(true)}
+          />
+        </View>
+      ) : null}
+
+      <Sheet visible={choosing} onClose={() => setChoosing(false)} title="Pause your streak">
+        <Text variant="body" color="textSecondary">
+          It stays as it is while you&apos;re away. Resume any time.
+        </Text>
+        {PAUSE_CHOICES.map((weeks) => (
+          <Button
+            key={weeks}
+            label={`${weeks} weeks`}
+            variant="secondary"
+            onPress={() => {
+              setChoosing(false);
+              onPause(weeks);
+            }}
           />
         ))}
-        <Text variant="footnote" color="textSecondary" style={styles.numbers}>
-          {Math.min(week.sessions, goal)}/{goal}
-        </Text>
-      </View>
+      </Sheet>
     </Card>
   );
 }
 
 const FLAME = 52; // the streak badge
-const SEGMENT = 6; // one day's bar in the week strip
+const SEGMENT = 6; // one session's bar in the goal row
 
 const styles = StyleSheet.create({
   card: { gap: spacing.md },
@@ -115,6 +155,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   bold: { fontWeight: '700' },
-  goal: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
+  goalRow: { gap: spacing.xxs },
+  goal: { flexDirection: 'row', gap: spacing.xxs },
   seg: { flex: 1, height: SEGMENT, borderRadius: radii.full },
+  foot: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.xs,
+  },
 });

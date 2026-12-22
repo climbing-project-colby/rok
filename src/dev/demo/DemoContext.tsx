@@ -2,7 +2,9 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 
 import type { Grade } from '@/components/ui';
 
+import type { FocusAnswer } from './FocusCard';
 import type { Units } from './format';
+import type { Pause } from './streak';
 
 // In-memory profile for the demo: what onboarding fills in and Profile shows. Never persisted,
 // never logged (rule 7 applies to mock body data too, so habits form early).
@@ -78,6 +80,12 @@ export const defaultProfile: DemoProfile = {
 export type ReviewFocus = { problem: string; cue: string };
 
 type Ctx = {
+  // The answer to Home's "How did it go?" for the last focus.
+  focusResult: FocusAnswer | null;
+  setFocusResult: (answer: FocusAnswer | null) => void;
+  // Streak pauses (D51).
+  pauses: Pause[];
+  setPauses: (pauses: Pause[]) => void;
   focus: ReviewFocus | null;
   setFocus: (focus: ReviewFocus | null) => void;
   // Answer to "What stopped you?" (D43): null = not asked yet for this clip. Never logged.
@@ -102,6 +110,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState(defaultProfile);
   const [focus, setFocus] = useState<ReviewFocus | null>(null);
   const [stopped, setStopped] = useState<string | null>(null);
+  const [focusResult, setFocusResult] = useState<FocusAnswer | null>(null);
+  const [pauses, setPauses] = useState<Pause[]>([]);
   // Stable identity, so screens can call it from an effect without re-running it each edit.
   const update = useCallback(
     (patch: Partial<DemoProfile>) => setProfile((p) => ({ ...p, ...patch })),
@@ -111,6 +121,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     () => ({
       profile,
       update,
+      focusResult,
+      setFocusResult,
+      pauses,
+      setPauses,
       focus,
       setFocus,
       stopped,
@@ -119,13 +133,15 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setProfile(defaultProfile);
         setFocus(null);
         setStopped(null);
+        setFocusResult(null);
+        setPauses([]);
       },
       age:
         profile.birthYear && profile.birthMonth
           ? ageOn(new Date(), profile.birthYear, profile.birthMonth)
           : null,
     }),
-    [profile, update, focus, stopped],
+    [profile, update, focus, stopped, focusResult, pauses],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }

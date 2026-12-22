@@ -268,3 +268,10 @@ A dev-only concept for a social tab: a feed, posts with comments, finding and ap
 - "Show me" (ghost, "One to try") and "Side by side" are both there, to test which helps more.
 - Sample moments only claim what a camera behind the climber can see (D42): a foot reset, a pause on bent arms, a foot cutting loose.
 - Thumbs down asks one follow-up: Wrong moment, Wrong limb, Lost track of me, Advice didn't fit. Nothing is sent.
+
+## Home: next focus, fair streak, no scores (2026-12-22, upgrade prompt 4)
+
+- Home order: "Next session" focus (it holds the waiting review), this week, where you stand, cameras. With a focus already taken to the camera, it asks "How did it go?" first.
+- Streak logic is pure and tested in `src/dev/demo/streak.ts`; the constants are starting guesses. The weekly goal is its own row.
+- "Top x%" among all climbers stays (D55, sample numbers). Profile's Technique list shows a band and a fact, never a score (D41).
+- Streak pauses and focus answers live in memory only; H1 is still pending, so no tables.

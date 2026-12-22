@@ -24,7 +24,7 @@ import { GymPicker } from '@/dev/demo/GymPicker';
 import { HistoryList } from '@/dev/demo/HistoryList';
 import { DaysTile, HardestTile } from '@/dev/demo/HomeTiles';
 import { TechniqueTrends } from '@/dev/demo/TechniqueTrends';
-import { monthLog } from '@/dev/demo/data';
+import { climbLog } from '@/dev/demo/data';
 import { sampleToday } from '@/dev/demo/format';
 import { weeksOf } from '@/dev/demo/week';
 import { StatTile } from '@/dev/demo/StatTile';
@@ -102,7 +102,7 @@ export default function Profile() {
         ) : (
           <StatTile value="V?" label="Hardest climb" />
         )}
-        <DaysTile days={profile.climbDays} weeks={weeksOf(sampleToday(), monthLog, 4)} />
+        <DaysTile days={profile.climbDays} weeks={weeksOf(sampleToday(), climbLog, 4)} />
       </View>
 
       <Group title="Your styles">
@@ -111,7 +111,7 @@ export default function Profile() {
         </Card>
       </Group>
 
-      <Group title="Technique" note="Your last 4 reviews, out of 100.">
+      <Group title="Technique" note="From your last 4 reviews.">
         <TechniqueTrends />
       </Group>
 

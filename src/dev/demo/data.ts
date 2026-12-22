@@ -178,22 +178,41 @@ export const sequences: Sequence[] = [
 ];
 
 // --- Technique Review ---
-export const pillars = [
-  { key: 'footwork', label: 'Footwork', score: 72 },
-  { key: 'body', label: 'Body positioning', score: 54 },
-  { key: 'arms', label: 'Arm efficiency', score: 61 },
-  { key: 'flow', label: 'Flow & pacing', score: 78 },
-  { key: 'commit', label: 'Commitment', score: 66 },
-] as const;
-
-// Pillar history for Profile progress (oldest → newest).
-export const pillarHistory: Record<(typeof pillars)[number]['key'], number[]> = {
-  footwork: [58, 63, 69, 72],
-  body: [49, 47, 52, 54],
-  arms: [55, 60, 58, 61],
-  flow: [64, 70, 74, 78],
-  commit: [60, 61, 65, 66],
-};
+// Profile's Technique list (D41): a band and the visible fact behind it, never a score. No band
+// means there isn't enough evidence yet.
+export type Band = 'Working on' | 'Solid' | 'Strong';
+export const pillars: { key: string; label: string; band: Band | null; fact: string }[] = [
+  {
+    key: 'footwork',
+    label: 'Footwork',
+    band: 'Working on',
+    fact: 'Foot resets: about 2 per climb, was 4',
+  },
+  {
+    key: 'body',
+    label: 'Body positioning',
+    band: 'Solid',
+    fact: 'Hips moved over a foot before 6 of your last 8 side reaches',
+  },
+  {
+    key: 'arms',
+    label: 'Arm efficiency',
+    band: 'Working on',
+    fact: 'Pauses on bent arms: in 2 of your last 4 reviews',
+  },
+  {
+    key: 'flow',
+    label: 'Flow & pacing',
+    band: 'Strong',
+    fact: 'Moves in a row without a stop: about 5, was 3',
+  },
+  {
+    key: 'decisions',
+    label: 'Decisions',
+    band: null,
+    fact: 'Answering "What stopped you?" on more reviews helps fill this in',
+  },
+];
 
 // Joints in photo coordinates. A stick figure is enough to show the overlay idea.
 export type Joint =
@@ -338,21 +357,15 @@ export const wrongReasons = [
 ] as const;
 
 // --- Home: this week ---
-// Sample sessions on Monday and Wednesday, the same days as the history below.
-export const sessionLog: Session[] = [
+// Sample sessions: the two on Monday and Wednesday of this week (the same days as the history
+// below) after five earlier weeks, mostly on the planned days (Tue, Thu, Sat), like real life.
+export const climbLog: Session[] = [
+  ...[38, 31, 24, 22, 20, 17, 15, 13, 10, 7].map((n) => ({ date: daysAgo(n), climbs: 3 })),
   { date: daysAgo(4), climbs: 5 },
   { date: daysAgo(2), climbs: 7 },
 ];
-// Four weeks of visits for Profile's calendar (D34): mostly the planned days (Tue, Thu, Sat),
-// one swapped day and one missed, like a real month. Ends with this week's sessionLog.
-export const monthLog: Session[] = [
-  ...[24, 22, 20, 17, 15, 13, 10, 7].map((n) => ({ date: daysAgo(n), climbs: 6 })),
-  ...sessionLog,
-];
+// What they planned in onboarding. Extra to the streak, which one session keeps (D51).
 export const weeklyGoal = 3;
-// Weeks in a row (before this one) where the weekly goal was met. A weekly streak, never a
-// daily one: rest days are part of training (D22), so a day off can't break it.
-export const weekStreak = 5;
 
 // --- Home history ---
 export type HistoryItem = {
