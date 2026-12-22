@@ -30,6 +30,8 @@ Built with Expo / React Native (TypeScript), shipped as a mobile **web PWA first
 - Don't spread (`...`) into gesture hook options: the worklets compiler fails, and only a real build shows it.
 - Lists and settings use `ListSection` + `ListRow` (B2); icons use `<Icon name=…/>` (Ionicons, plus our chalk bag in `glyphs.ts`), never emoji or text glyphs.
 - Pass the corner radius to `Material` itself, not only its parent (web blur corners).
+- pgTAP runs only in CI (`db` job). Supabase CLI v3: use `--remote` (not `--linked`); read-only `db query --remote` needs `--read-only`.
+- The app key is `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase replaced the "anon" key).
 - The repo lives at `C:\dev\cruxshot`, outside OneDrive (decision O3, revised).
 
 **Dev-only product demo** of every Phase 1 screen (mock data) lives at `/_dev/demo` (`app/_dev/demo/`, `src/dev/demo/`); see `docs/plan/ui-revamp.md`. It also has the **Crew** social tab, a demo-only concept (S1). Never import `src/dev/` from product code.
@@ -73,7 +75,7 @@ npm install && npx expo start          # app (press w for web); --tunnel for pho
 npx expo install <pkg>                 # add packages (dev: npx expo install <pkg> "--" --save-dev)
 npm run lint && npm run typecheck && npm test   # npm run format fixes Prettier/CRLF issues
 npm run schemas                        # regenerate TS + Pydantic types
-npx supabase start | db reset | test db   # needs Docker Desktop
+npx supabase db push --remote          # hosted dev project, no Docker (D2); pgTAP runs in CI only
 cd worker && uv sync && uv run ruff check . && uv run pytest
 uv run python -m eval.run              # before model/prompt changes
 ```
