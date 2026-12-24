@@ -4,12 +4,11 @@ import { Button, ListRow, ListSection, Text } from '@/components/ui';
 import { useCrew } from '@/dev/demo/crew/CrewContext';
 import { DemoScreen } from '@/dev/demo/DemoScreen';
 import { useDemo } from '@/dev/demo/DemoContext';
-import { essentialSteps, typeSteps } from '@/dev/demo/climb/questions';
+import { climbSteps } from '@/dev/demo/climb/questions';
 
 // Worked out, so adding a question never leaves these pointing at the wrong screen.
-const stepOf = (key: string) => essentialSteps.findIndex((s) => s.key === key);
-const CLIMB_STEP = essentialSteps.length;
-const TYPE_REPORT = typeSteps.length + 1;
+const stepOf = (key: string) => climbSteps.findIndex((s) => s.key === key);
+const CLIMB_STEP = climbSteps.length;
 
 // Demo hub: start the full journey from Welcome, or jump straight to any screen.
 const sections: { title: string; note: string; screens: { label: string; href: Href }[] }[] = [
@@ -18,7 +17,6 @@ const sections: { title: string; note: string; screens: { label: string; href: H
     note: 'Welcome, sign in, age gate, terms',
     screens: [
       { label: 'Welcome', href: '/_dev/demo/welcome' },
-      { label: 'See an example', href: '/_dev/demo/example' },
       { label: 'Sign in', href: '/_dev/demo/sign-in' },
       { label: 'Birth date', href: '/_dev/demo/birth-date' },
       { label: 'Guardian email (13–17)', href: '/_dev/demo/guardian' },
@@ -30,14 +28,12 @@ const sections: { title: string; note: string; screens: { label: string; href: H
   },
   {
     title: 'Onboarding',
-    note: 'Essentials, then an optional climber type with its report',
+    note: 'The questions, then a climb past your answers, then your report',
     screens: [
       { label: 'From the first question', href: '/_dev/demo/onboarding' },
       { label: 'Jump to: hardest grade', href: `/_dev/demo/onboarding?step=${stepOf('grade')}` },
       { label: 'Jump to: the climb', href: `/_dev/demo/onboarding?step=${CLIMB_STEP}` },
-      { label: 'You’re set up', href: `/_dev/demo/onboarding?step=${CLIMB_STEP + 1}` },
-      { label: 'Climber type questions', href: '/_dev/demo/onboarding?part=type' },
-      { label: 'Report', href: `/_dev/demo/onboarding?part=type&step=${TYPE_REPORT}` },
+      { label: 'Report', href: `/_dev/demo/onboarding?step=${CLIMB_STEP + 1}` },
     ],
   },
   {

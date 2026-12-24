@@ -1,15 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import {
-  Icon,
-  ListRow,
-  ListSection,
-  PanelLayer,
-  PressableScale,
-  Text,
-  type IconName,
-} from '@/components/ui';
+import { Icon, PanelLayer, PressableScale, Text, type IconName } from '@/components/ui';
 import { EmptyPanel, StatePicker, useAiState } from '@/dev/demo/AiStates';
 import { climbLog, weeklyGoal } from '@/dev/demo/data';
 import { useDemo } from '@/dev/demo/DemoContext';
@@ -62,8 +54,6 @@ export default function Home() {
         onResume={() => setPauses(endPause(pauses, today))}
       />
 
-      {profile.typeDone ? null : <TypeOffer />}
-
       {empty ? null : (
         <>
           <View style={styles.tiles}>
@@ -88,19 +78,6 @@ export default function Home() {
         </>
       )}
     </DemoScreen>
-  );
-}
-
-// The optional second part of onboarding (D56), offered until it's done.
-function TypeOffer() {
-  return (
-    <ListSection footer="Optional: a few questions about how you climb.">
-      <ListRow
-        label="Find your climber type"
-        link="internal"
-        onPress={() => router.push('/_dev/demo/onboarding?part=type')}
-      />
-    </ListSection>
   );
 }
 

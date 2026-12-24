@@ -41,7 +41,6 @@ export type DemoProfile = {
   hand: 'left' | 'right' | 'unsure' | null;
   disclaimerAccepted: boolean;
   trainingOptIn: boolean;
-  typeDone: boolean; // finished the climber-type part; until then no type is shown (D56)
 };
 
 // Sample climber (cm). Named constants: they're body data, not layout sizes.
@@ -75,7 +74,6 @@ export const defaultProfile: DemoProfile = {
   hand: 'right',
   disclaimerAccepted: false,
   trainingOptIn: false,
-  typeDone: true, // the sample climber has one
 };
 
 // The one thing to try, carried from a review to the camera.
@@ -85,9 +83,6 @@ type Ctx = {
   // A current yes to AI processing (D50). Off until asked; the real app stores it server-side.
   aiConsent: boolean;
   setAiConsent: (on: boolean) => void;
-  // Onboarding questions answered this session, so leaving part way doesn't wipe them.
-  answered: string[];
-  markAnswered: (key: string) => void;
   // The answer to Home's "How did it go?" for the last focus.
   focusResult: FocusAnswer | null;
   setFocusResult: (answer: FocusAnswer | null) => void;
@@ -120,12 +115,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [stopped, setStopped] = useState<string | null>(null);
   const [focusResult, setFocusResult] = useState<FocusAnswer | null>(null);
   const [pauses, setPauses] = useState<Pause[]>([]);
-  const [answered, setAnswered] = useState<string[]>([]);
   const [aiConsent, setAiConsent] = useState(false);
-  const markAnswered = useCallback(
-    (key: string) => setAnswered((a) => (a.includes(key) ? a : [...a, key])),
-    [],
-  );
   // Stable identity, so screens can call it from an effect without re-running it each edit.
   const update = useCallback(
     (patch: Partial<DemoProfile>) => setProfile((p) => ({ ...p, ...patch })),
@@ -137,8 +127,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       update,
       aiConsent,
       setAiConsent,
-      answered,
-      markAnswered,
       focusResult,
       setFocusResult,
       pauses,
@@ -153,7 +141,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         setStopped(null);
         setFocusResult(null);
         setPauses([]);
-        setAnswered([]);
         setAiConsent(false);
       },
       age:
@@ -161,7 +148,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           ? ageOn(new Date(), profile.birthYear, profile.birthMonth)
           : null,
     }),
-    [profile, update, aiConsent, answered, markAnswered, focus, stopped, focusResult, pauses],
+    [profile, update, aiConsent, focus, stopped, focusResult, pauses],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }

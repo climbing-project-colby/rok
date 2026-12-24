@@ -122,9 +122,9 @@ export function DaysTile({ days, weeks }: { days: readonly number[]; weeks: Week
     <Card
       style={styles.tile}
       accessible
-      aria-label={`Climbed ${climbed} days in the last ${weeks.length} weeks.${
-        days.length ? ` Plan: ${days.map((d) => DAY_NAMES[d]).join(', ')}.` : ''
-      }${zone ? ` ${zone.label}.` : ''}`}
+      aria-label={`Climbed ${climbed} days in the last ${weeks.length} weeks. Plan: ${days
+        .map((d) => DAY_NAMES[d])
+        .join(', ')}.${zone ? ` ${zone.label}.` : ''}`}
     >
       <Text variant="subhead" color="textSecondary">
         Climbing days

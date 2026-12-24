@@ -15,12 +15,6 @@ export default function Welcome() {
       footer={
         <>
           <Button label="Get started" onPress={() => router.push('/_dev/demo/sign-in')} />
-          {/* What the app does, before asking for anything (D56). */}
-          <Button
-            label="See an example"
-            variant="secondary"
-            onPress={() => router.push('/_dev/demo/example')}
-          />
           <Text variant="footnote" color="textSecondary" style={styles.center}>
             Test version, thanks for helping.
           </Text>
@@ -34,7 +28,7 @@ export default function Welcome() {
         </Text>
         <SketchUnderline draw />
         <Text variant="body" style={styles.center}>
-          Suggested moves that fit your reach, and one thing to try from every climb you film.
+          Suggested moves that fit your reach, and three key moments from every climb you film.
         </Text>
       </View>
     </DemoScreen>
