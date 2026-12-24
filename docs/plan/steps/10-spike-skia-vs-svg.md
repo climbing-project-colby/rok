@@ -27,6 +27,24 @@ Decide, with measurements from a real phone, whether overlays and the avatar are
 - `app/_dev/spike-skia.tsx`, `app/_dev/spike-svg.tsx` (temporary)
 - `docs/product/decisions.md` (Spike results row)
 
+## Results so far (2026-12-24)
+
+| | SVG (`react-native-svg`) | Skia |
+|---|---|---|
+| Extra web download, gzip | under 0.01 MB | about 3.4 MB (CanvasKit 3.25 MB, plus its code) |
+| Desktop Edge, 20 moving figures | holds the screen's refresh rate | holds the screen's refresh rate |
+| Tap a hold | works (our own hit test) | works (same hit test) |
+| Text on web | built in | needs a font file shipped with it |
+| iPhone Safari | **not measured** | **not measured** |
+| Expo Go | **not measured** | **not measured** |
+
+For scale, the app's two main JavaScript files are about 0.64 MB gzip. **Provisional recommendation: SVG**, unless it drops frames on a phone where Skia doesn't. The desktop run can't separate them.
+
+**To measure on a phone:**
+1. `npx setup-skia-web public` (once), then `npx expo start --tunnel`.
+2. Expo Go: scan the code, tap **Spike: SVG**, note fps and slowest frame at 1, 5 and 20 figures, tap a few holds. Repeat with **Spike: Skia**.
+3. iPhone Safari: open `<tunnel address>/_dev/spike-svg`, then `/_dev/spike-skia`. The dev server's load time is not the real one; use the download sizes above.
+
 ## Done when
 - [ ] Measurements recorded for both libraries on iPhone Safari + Expo Go
 - [ ] Decision confirmed by the developer and recorded under G12a

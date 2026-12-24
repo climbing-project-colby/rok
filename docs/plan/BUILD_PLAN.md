@@ -22,7 +22,7 @@ Status: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked
 | 07 | [Supabase: profiles, body_profiles, locations + RLS](steps/07-supabase-profiles.md) | 02 | ✅ |
 | 08 | [Auth: welcome + email code](steps/08-auth.md) | 06, 07 | ⬜ |
 | 09 | [Age gate + terms](steps/09-age-gate.md) | 08 | ⬜ |
-| 10 | [Spike: Skia vs SVG](steps/10-spike-skia-vs-svg.md) | 03 | ⬜ |
+| 10 | [Spike: Skia vs SVG](steps/10-spike-skia-vs-svg.md) | 03 | 🟨 |
 | 11 | [Avatar body model + preview](steps/11-avatar-body-model.md) | 10 | ⬜ |
 | 12 | [Onboarding ①: body](steps/12-onboarding-body.md) | 09, 11 | ⬜ |
 | 13 | [Onboarding ②–④](steps/13-onboarding-rest.md) | 12 | ⬜ |

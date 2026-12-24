@@ -88,6 +88,17 @@ export default function Index() {
                     variant="ghost"
                     onPress={() => router.push('/_dev/gallery')}
                   />
+                  {/* Step 10 spike: remove with the losing library. */}
+                  <Button
+                    label="Spike: SVG"
+                    variant="ghost"
+                    onPress={() => router.push('/_dev/spike-svg')}
+                  />
+                  <Button
+                    label="Spike: Skia"
+                    variant="ghost"
+                    onPress={() => router.push('/_dev/spike-skia')}
+                  />
                 </>
               ) : null}
             </View>

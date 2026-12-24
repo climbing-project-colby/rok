@@ -71,3 +71,6 @@ desktop.ini
 .claude/settings.local.json
 .posework/
 hub/_to_delete/
+
+# Skia for the web (8 MB), copied by: npx setup-skia-web public
+public/canvaskit.wasm
