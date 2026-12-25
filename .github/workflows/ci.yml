@@ -1,3 +1,6 @@
+# The app: runs on every pull request. Lint, typecheck and tests run side by side, so the wait
+# is the slowest one, not the sum. The database and worker have their own workflows, which only
+# run when their files change.
 name: CI
 
 on:
@@ -5,65 +8,46 @@ on:
   push:
     branches: [main]
 
+# A new push to the same branch cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   app:
+    name: app (${{ matrix.task }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false # show every failure, not just the first
+      matrix:
+        task: [lint, typecheck, test]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+      # node_modules itself is cached, so most runs skip the install. The key changes whenever
+      # the lock file does.
+      - uses: actions/cache@v4
+        id: modules
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
       # `npm ci` installs exactly what package-lock.json says (reproducible builds).
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test -- --ci
-
-  # The only place pgTAP/RLS tests run (decision D2: no Docker on the dev machine).
-  # GitHub's Linux runners have Docker, so the Supabase CLI can start a throwaway
-  # Postgres here, apply every migration + seed.sql, and run supabase/tests/.
-  db:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      # Jest reuses its transformed files between runs.
+      - if: matrix.task == 'test'
+        uses: actions/cache@v4
         with:
-          node-version: 22
-          cache: npm
-      # Installs the Supabase CLI at the exact version pinned in package.json.
-      - run: npm ci
-      - run: npx supabase db start
-      - run: npx supabase db reset
-      - run: npx supabase test db
-
-  worker:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: worker
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      # --locked fails if uv.lock is out of date, like `npm ci`.
-      - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run pytest
-
-  # The generated types must match shared/schemas (rule 4).
-  schemas:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - uses: astral-sh/setup-uv@v6
-      - run: npm ci
-      - run: uv sync --locked
-        working-directory: worker
-      - run: npm run schemas
-      # `status` also catches new files that were never committed.
-      - run: git status --porcelain && test -z "$(git status --porcelain)"
+          path: .jest-cache
+          key: jest-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: jest-${{ runner.os }}-
+      - if: matrix.task != 'test'
+        run: npm run ${{ matrix.task }}
+      - if: matrix.task == 'test'
+        run: npm test -- --ci --cacheDirectory=.jest-cache

@@ -6,7 +6,7 @@
 - **DB:** pgTAP tests for every RLS policy and storage rule. Every new table has a test proving another user can't read it. Age/consent rules get their own tests.
 - **Worker:** pytest unit tests per module with small fixture images/videos in `worker/tests/fixtures/` (synthetic only, **no real user media, ever**).
 - **AI quality:** `worker/eval` (`docs/ai/evaluation.md`) + coaching safety suite (`docs/ai/llm-coaching.md`). Not run in CI by default (cost); required in PRs that touch models/prompts.
-- **CI (GitHub Actions):** lint + typecheck + unit tests for app and worker, `supabase db reset` + pgTAP on every PR.
+- **CI (GitHub Actions):** `ci.yml` runs lint, typecheck and app tests side by side on every PR. `db.yml` (pgTAP on a fresh database) runs when `supabase/` changes, and `worker.yml` (Ruff, pytest, generated-type check) when the worker or schemas change.
 
 ## Manual phone checklist (after every change)
 

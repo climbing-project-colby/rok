@@ -1,0 +1,30 @@
+# The only place pgTAP/RLS tests run (decision D2: no Docker on the dev machine). GitHub's
+# runners have Docker, so the Supabase CLI can start a throwaway Postgres here.
+name: Database
+
+on:
+  pull_request:
+    paths: ['supabase/**', '.github/workflows/db.yml']
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/db.yml']
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Only the CLI is needed, not the app's packages. The version still comes from
+      # package.json, so there is one place to change it.
+      - run: echo "SUPABASE=supabase@$(node -p "require('./package.json').devDependencies.supabase")" >> "$GITHUB_ENV"
+      # Starting a fresh database already applies every migration and seed.sql.
+      - run: npx --yes "$SUPABASE" db start
+      - run: npx --yes "$SUPABASE" test db
